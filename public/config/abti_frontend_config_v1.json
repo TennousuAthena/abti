@@ -1,0 +1,3425 @@
+{
+  "$schema": "https://qc-tech.local/schemas/abti.frontend-config.v1.json",
+  "meta": {
+    "projectId": "abti",
+    "projectName": "ABTI 抽象人格类型测试",
+    "version": "1.0.0",
+    "locale": "zh-CN",
+    "generatedAt": "2026-05-11",
+    "preparedFor": "frontend_development",
+    "status": "draft_for_mvp",
+    "note": "本文件用于前端开发和题库/结果页渲染。人物均应作为符号化原创人格小人使用，不建议直接商用复刻真人、版权角色或政治人物肖像。"
+  },
+  "product": {
+    "name": "测测你的大学人格",
+    "systemName": "ABTI",
+    "fullName": "Abstract-Based Type Indicator",
+    "positioning": "娱乐化人格测试 + 专业方向推荐 + 高考志愿参考",
+    "coreCopy": "这不是 MBTI，这是抽象版的你。",
+    "mvpScope": {
+      "personalityCount": 18,
+      "questionCount": 20,
+      "requiredPages": [
+        "首页",
+        "答题页",
+        "人格图鉴页",
+        "结果报告页",
+        "分享海报"
+      ]
+    }
+  },
+  "styleGuide": {
+    "brand": {
+      "name": "ABTI",
+      "fullName": "Abstract-Based Type Indicator",
+      "chineseName": "抽象人格类型测试",
+      "tagline": "这不是 MBTI，这是抽象版的你。"
+    },
+    "visualDirection": {
+      "keywords": [
+        "黑色高级感",
+        "荧光酸绿",
+        "紫色数据感",
+        "游戏化UI",
+        "人格卡牌",
+        "3D小人",
+        "干净MBTI小人插画"
+      ],
+      "tone": "年轻化、抽象、好笑、可分享，但结果页要对专业建议有参考价值。"
+    },
+    "colors": {
+      "background": "#08090D",
+      "surface": "#11131A",
+      "surfaceElevated": "#181B24",
+      "primaryLime": "#B6FF3B",
+      "secondaryPurple": "#8A63F6",
+      "accentCyan": "#65D6FF",
+      "accentYellow": "#FFD166",
+      "dangerCoral": "#FF7D7D",
+      "textPrimary": "#F6F7FB",
+      "textSecondary": "#A8ADBD",
+      "border": "#2B2F3A"
+    },
+    "characterStyle": {
+      "mode": "clean_mbti_inspired_low_poly",
+      "requirements": [
+        "透明背景人物立绘优先",
+        "全身居中",
+        "头身比略可爱化",
+        "几何切面和清晰边缘",
+        "减少油腻厚涂和过强反光",
+        "保留人物核心轮廓、主色和符号",
+        "小尺寸下仍清晰可读"
+      ],
+      "avoid": [
+        "真实肖像复刻",
+        "版权角色原样复刻",
+        "政治人物写实化",
+        "成人低俗元素",
+        "背景粒子过多",
+        "复杂影视级光影"
+      ],
+      "transparentPromptTemplate": "Create a standalone full-body character illustration in a clean MBTI-inspired little-person style. Use simplified geometric forms, crisp vector-like edges, lightweight low-poly faceted shading, cute but not overly childish proportions, clear facial expression, simplified outfit shapes, and a polished front-end character asset look. Keep the character centered, readable, and suitable for a personality-test UI card. Use transparent background. No text, no frame, no decorative background, no extra scene elements."
+    }
+  },
+  "dimensions": [
+    {
+      "id": "leadership",
+      "short": "L",
+      "name": "领导力",
+      "description": "是否喜欢掌控局面、承担决策、带队推进。",
+      "highScoreBehavior": "主动站出来分配任务、制定目标、承担结果。",
+      "lowScoreBehavior": "更愿意跟随、观察或做具体执行。"
+    },
+    {
+      "id": "expression",
+      "short": "E",
+      "name": "表达欲",
+      "description": "是否喜欢舞台、输出观点、被看见和被回应。",
+      "highScoreBehavior": "敢说、敢演、敢发言，容易成为气氛中心。",
+      "lowScoreBehavior": "更偏向低调、私密和减少曝光。"
+    },
+    {
+      "id": "exploration",
+      "short": "X",
+      "name": "探索欲",
+      "description": "是否喜欢未知、新鲜、自然、冒险和外部世界。",
+      "highScoreBehavior": "喜欢尝试新地点、新任务、新兴趣。",
+      "lowScoreBehavior": "更偏向熟悉环境和稳定节奏。"
+    },
+    {
+      "id": "technical",
+      "short": "T",
+      "name": "技术理性",
+      "description": "是否偏逻辑、技术、公式、操作和系统思考。",
+      "highScoreBehavior": "喜欢拆解问题、研究机制、追求准确。",
+      "lowScoreBehavior": "更依赖直觉、情绪和关系判断。"
+    },
+    {
+      "id": "empathy",
+      "short": "C",
+      "name": "共情力",
+      "description": "是否重视他人感受、关系温度和集体氛围。",
+      "highScoreBehavior": "会照顾他人、协调关系、维护氛围。",
+      "lowScoreBehavior": "更关注任务、边界或个人目标。"
+    },
+    {
+      "id": "abstractness",
+      "short": "A",
+      "name": "抽象度",
+      "description": "是否喜欢梗、反差、无厘头、符号和二创语境。",
+      "highScoreBehavior": "脑回路跳跃，喜欢把日常变成梗。",
+      "lowScoreBehavior": "表达更直接、稳定、现实。"
+    },
+    {
+      "id": "order",
+      "short": "O",
+      "name": "秩序感",
+      "description": "是否重视规则、计划、流程和可控结构。",
+      "highScoreBehavior": "倾向于制定规则、推进流程、减少混乱。",
+      "lowScoreBehavior": "更能接受随性、灵活和临场发挥。"
+    },
+    {
+      "id": "resilience",
+      "short": "R",
+      "name": "抗压值",
+      "description": "是否能承受冲突、高强度、质疑和不确定压力。",
+      "highScoreBehavior": "越到关键时刻越能顶住压力。",
+      "lowScoreBehavior": "更需要安全感、缓冲和情绪恢复。"
+    },
+    {
+      "id": "execution",
+      "short": "P",
+      "name": "执行力",
+      "description": "是否能把想法推进成结果。",
+      "highScoreBehavior": "行动迅速、能落地、能收尾。",
+      "lowScoreBehavior": "更偏想象、观察或情绪调整。"
+    },
+    {
+      "id": "creativity",
+      "short": "K",
+      "name": "创造力",
+      "description": "是否能产生新点子、新作品和新表达形式。",
+      "highScoreBehavior": "善于设计风格、内容、作品和舞台效果。",
+      "lowScoreBehavior": "更偏稳定复现、流程和事实判断。"
+    }
+  ],
+  "categories": [
+    {
+      "id": "strategic_command",
+      "name": "战略指挥",
+      "description": "目标、掌控、秩序、胜负、组织。",
+      "themeColor": "#B6FF3B"
+    },
+    {
+      "id": "social_expression",
+      "name": "社交表达",
+      "description": "舞台、语言、传播、互动、节目效果。",
+      "themeColor": "#B881FF"
+    },
+    {
+      "id": "technical_exploration",
+      "name": "技术探索",
+      "description": "操作、技术、公式、机制、反制。",
+      "themeColor": "#65D6FF"
+    },
+    {
+      "id": "life_healing",
+      "name": "生活治愈",
+      "description": "烟火气、陪伴、自然、可爱、松弛。",
+      "themeColor": "#FFD166"
+    },
+    {
+      "id": "reality_observation",
+      "name": "现实观察",
+      "description": "观点、社会、质疑、边缘、纪录。",
+      "themeColor": "#FF7D7D"
+    },
+    {
+      "id": "abstract_zone",
+      "name": "抽象先锋",
+      "description": "二创、反讽、怪梗、神秘代码。",
+      "themeColor": "#8A63F6"
+    }
+  ],
+  "personalities": [
+    {
+      "id": "uluru",
+      "code": "ABTI-01",
+      "displayName": "乌鲁鲁",
+      "sourceFile": "乌鲁鲁.svg",
+      "typeName": "封锁工程型",
+      "categoryId": "technical_exploration",
+      "rarity": "稀有",
+      "prototype": {
+        "kind": "game_character",
+        "name": "Uluru / 三角洲行动工程干员",
+        "summary": "工程、区域控制、临时掩体、爆破反制。",
+        "sourceConfidence": "medium",
+        "sourceUrls": [
+          "https://delta-force.fandom.com/wiki/Uluru",
+          "https://www.youtube.com/watch?v=k9-L661XSzg"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "low",
+        "copyrightRisk": "medium",
+        "frontendAdvice": "上线时建议改成原创工程师小人，避免直接复刻游戏角色服装和专有元素。"
+      },
+      "slogan": "你不一定冲得最快，但你能让整个地图按你的节奏移动。",
+      "summary": "你擅长把混乱局面拆成可控制的区域，喜欢用工具、流程和位置优势解决问题。别人看到的是僵局，你看到的是可被改造的地形。",
+      "tags": [
+        "区域控制",
+        "工程脑",
+        "守点大师",
+        "反制思维"
+      ],
+      "keywords": [
+        "控场",
+        "卡点",
+        "临时方案",
+        "工程工具",
+        "空间感"
+      ],
+      "strengths": [
+        "擅长搭建秩序和防线",
+        "能发现关键节点",
+        "执行稳健",
+        "遇到突发情况会先找工具和结构"
+      ],
+      "growthAdvice": [
+        "不要过度依赖防守姿态",
+        "学会在必要时主动推进",
+        "减少对不确定性的过度防备"
+      ],
+      "universityLife": [
+        "适合做项目技术负责人或后勤架构者",
+        "在实验室、竞赛队、社团活动中容易成为稳定支点"
+      ],
+      "majorDirections": [
+        "土木工程",
+        "安全工程",
+        "交通工程",
+        "应急管理",
+        "计算机网络",
+        "军事理论"
+      ],
+      "dimensionProfile": {
+        "leadership": 7,
+        "expression": 3,
+        "exploration": 6,
+        "technical": 9,
+        "empathy": 4,
+        "abstractness": 5,
+        "order": 9,
+        "resilience": 8,
+        "execution": 9,
+        "creativity": 6
+      },
+      "radar": {
+        "leadership": 7.2,
+        "execution": 8.7,
+        "creativity": 6.5,
+        "empathy": 4.8,
+        "resilience": 8.4,
+        "abstractness": 5.6
+      },
+      "assets": {
+        "svg": "/assets/characters/乌鲁鲁.svg",
+        "transparentPng": "/assets/characters/uluru/transparent.png",
+        "cardCover": "/assets/characters/uluru/card-cover.png",
+        "resultHero": "/assets/characters/uluru/result-hero.png"
+      }
+    },
+    {
+      "id": "liangzi",
+      "code": "ABTI-02",
+      "displayName": "良子",
+      "sourceFile": "良子.svg",
+      "typeName": "胃袋承压型",
+      "categoryId": "reality_observation",
+      "rarity": "普通",
+      "prototype": {
+        "kind": "internet_meme",
+        "name": "良子 / 大胃袋梗",
+        "summary": "吃播、承压、欲望管理和流量消耗语境。",
+        "sourceConfidence": "low",
+        "sourceUrls": [
+          "https://news.17173.com/content/01032025/141501963.shtml"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "medium",
+        "copyrightRisk": "low",
+        "frontendAdvice": "避免身体羞辱和健康嘲讽，转译为承压、欲望管理、被流量推着走的人格。"
+      },
+      "slogan": "你能扛很多东西，但不该把所有压力都吞下去。",
+      "summary": "你有很强的钝感和承受力，遇到外界期待时容易先答应、先消化、先撑住。但长期被欲望、压力或流量牵着走，会让你忘记自己的边界。",
+      "tags": [
+        "钝感承压",
+        "欲望管理",
+        "被动消耗",
+        "忍耐值高"
+      ],
+      "keywords": [
+        "承受",
+        "消耗",
+        "欲望",
+        "被期待",
+        "钝感"
+      ],
+      "strengths": [
+        "能承受重复任务",
+        "情绪不容易立刻崩掉",
+        "对外界评价有一定免疫力"
+      ],
+      "growthAdvice": [
+        "建立清晰边界",
+        "不要把外界期待当成自我价值",
+        "学会及时停止消耗型选择"
+      ],
+      "universityLife": [
+        "容易在社团、宿舍或小组中默默承担过多工作",
+        "需要关注身体和心理节奏"
+      ],
+      "majorDirections": [
+        "食品科学",
+        "营养学",
+        "公共卫生",
+        "心理学",
+        "直播运营"
+      ],
+      "dimensionProfile": {
+        "leadership": 4,
+        "expression": 6,
+        "exploration": 4,
+        "technical": 3,
+        "empathy": 5,
+        "abstractness": 6,
+        "order": 3,
+        "resilience": 8,
+        "execution": 6,
+        "creativity": 5
+      },
+      "radar": {
+        "leadership": 4.2,
+        "execution": 5.6,
+        "creativity": 4.8,
+        "empathy": 5.2,
+        "resilience": 8.6,
+        "abstractness": 6.1
+      },
+      "assets": {
+        "svg": "/assets/characters/良子.svg",
+        "transparentPng": "/assets/characters/liangzi/transparent.png",
+        "cardCover": "/assets/characters/liangzi/card-cover.png",
+        "resultHero": "/assets/characters/liangzi/result-hero.png"
+      }
+    },
+    {
+      "id": "jiangping",
+      "code": "ABTI-03",
+      "displayName": "江平",
+      "sourceFile": "江平.svg",
+      "typeName": "数学幻想型",
+      "categoryId": "technical_exploration",
+      "rarity": "史诗",
+      "prototype": {
+        "kind": "public_event",
+        "name": "姜萍数学竞赛事件",
+        "summary": "天赋叙事、公式感、舆论反转与复杂争议。",
+        "sourceConfidence": "high",
+        "sourceUrls": [
+          "https://apnews.com/article/8e09a3c0271b2cc1c327c9cb52eec9bd"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "medium",
+        "copyrightRisk": "low",
+        "frontendAdvice": "不写成确定的天才或造假标签，使用‘公式感、想象、舆论反转’等人格化描述。"
+      },
+      "slogan": "你不是只会算题，你是在给世界套一个看不见的公式。",
+      "summary": "你容易被复杂问题吸引，喜欢把混乱现象抽象成结构。你在想象和理性之间摆动，既渴望被看见，也害怕被期待裹挟。",
+      "tags": [
+        "公式感",
+        "智性想象",
+        "复杂题上头",
+        "反转叙事"
+      ],
+      "keywords": [
+        "数学",
+        "逻辑",
+        "天赋叙事",
+        "公式",
+        "争议"
+      ],
+      "strengths": [
+        "能处理复杂信息",
+        "擅长抽象思考",
+        "愿意钻研难题",
+        "对知识有想象力"
+      ],
+      "growthAdvice": [
+        "不要被外界标签绑架",
+        "把长期积累放在短期爆红之前",
+        "让表达和证据保持一致"
+      ],
+      "universityLife": [
+        "适合参加竞赛、科研训练、跨学科创作",
+        "也适合把理科能力转化为设计或内容表达"
+      ],
+      "majorDirections": [
+        "数学",
+        "统计学",
+        "数据科学",
+        "人工智能",
+        "服装设计",
+        "计算机科学"
+      ],
+      "dimensionProfile": {
+        "leadership": 4,
+        "expression": 4,
+        "exploration": 6,
+        "technical": 10,
+        "empathy": 4,
+        "abstractness": 8,
+        "order": 7,
+        "resilience": 6,
+        "execution": 7,
+        "creativity": 9
+      },
+      "radar": {
+        "leadership": 4.5,
+        "execution": 6.8,
+        "creativity": 8.6,
+        "empathy": 4.8,
+        "resilience": 6.4,
+        "abstractness": 8.8
+      },
+      "assets": {
+        "svg": "/assets/characters/江平.svg",
+        "transparentPng": "/assets/characters/jiangping/transparent.png",
+        "cardCover": "/assets/characters/jiangping/card-cover.png",
+        "resultHero": "/assets/characters/jiangping/result-hero.png"
+      }
+    },
+    {
+      "id": "dingzhen",
+      "code": "ABTI-04",
+      "displayName": "丁真",
+      "sourceFile": "丁真.svg",
+      "typeName": "自然纯真型",
+      "categoryId": "life_healing",
+      "rarity": "稀有",
+      "prototype": {
+        "kind": "public_figure",
+        "name": "丁真珍珠",
+        "summary": "自然、理塘、文旅、松弛感。",
+        "sourceConfidence": "high",
+        "sourceUrls": [
+          "https://www.sixthtone.com/news/1008720",
+          "https://www.scmp.com/news/people-culture/china-personalities/article/3351786/tibetan-herder-goes-internet-darling-tourism-ambassador-now-romantic-film-actor"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "medium",
+        "copyrightRisk": "low",
+        "frontendAdvice": "建议做成高原自然少年符号，不直接复刻真人肖像。"
+      },
+      "slogan": "城市太吵的时候，你会想把风当成答案。",
+      "summary": "你对自然、真实和松弛有很强的向往。相比卷进复杂人际和规则，你更愿意保持清澈、直接、舒服的生活节奏。",
+      "tags": [
+        "自然感",
+        "松弛",
+        "真诚",
+        "高原风"
+      ],
+      "keywords": [
+        "自然",
+        "旅行",
+        "真诚",
+        "乡土",
+        "治愈"
+      ],
+      "strengths": [
+        "真诚直接",
+        "情绪稳定感强",
+        "适合连接自然和人",
+        "能给他人带来松弛感"
+      ],
+      "growthAdvice": [
+        "不要把逃离当成唯一答案",
+        "学习必要的表达和规则",
+        "把松弛转化成可持续的能力"
+      ],
+      "universityLife": [
+        "喜欢校园里的自然角落、旅行社团、摄影与户外活动",
+        "适合在实践中学习"
+      ],
+      "majorDirections": [
+        "旅游管理",
+        "生态学",
+        "民族学",
+        "自然保护",
+        "农学",
+        "地理科学"
+      ],
+      "dimensionProfile": {
+        "leadership": 3,
+        "expression": 5,
+        "exploration": 9,
+        "technical": 3,
+        "empathy": 8,
+        "abstractness": 5,
+        "order": 3,
+        "resilience": 6,
+        "execution": 6,
+        "creativity": 7
+      },
+      "radar": {
+        "leadership": 3.8,
+        "execution": 5.5,
+        "creativity": 6.7,
+        "empathy": 8.5,
+        "resilience": 6.6,
+        "abstractness": 5.0
+      },
+      "assets": {
+        "svg": "/assets/characters/丁真.svg",
+        "transparentPng": "/assets/characters/dingzhen/transparent.png",
+        "cardCover": "/assets/characters/dingzhen/card-cover.png",
+        "resultHero": "/assets/characters/dingzhen/result-hero.png"
+      }
+    },
+    {
+      "id": "jiahao",
+      "code": "ABTI-05",
+      "displayName": "嘉豪",
+      "sourceFile": "嘉豪.svg",
+      "typeName": "尴尬舞台型",
+      "categoryId": "social_expression",
+      "rarity": "史诗",
+      "prototype": {
+        "kind": "internet_meme",
+        "name": "嘉豪 / 校园电音模因",
+        "summary": "黑色卫衣、口罩、电音、校园尴尬表演、强信念感。",
+        "sourceConfidence": "medium",
+        "sourceUrls": [
+          "https://gengbaike.heyfe.org/memes/text/jia-hao"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "low",
+        "copyrightRisk": "medium",
+        "frontendAdvice": "可使用黑卫衣、口罩、蓝色电音感，但不要使用真实音乐人品牌标志。"
+      },
+      "slogan": "你可以社恐，可以尴尬，但只要音乐响起，世界就是你的节拍器。",
+      "summary": "你有一种外人看不懂的信念感。哪怕环境很普通，你也能在脑内搭出舞台。你适合一切需要表达、包装、节奏和风格的场景。",
+      "tags": [
+        "信念感",
+        "舞台感",
+        "电音",
+        "中二表达"
+      ],
+      "keywords": [
+        "黑卫衣",
+        "口罩",
+        "蓝光",
+        "舞台",
+        "社恐反转"
+      ],
+      "strengths": [
+        "有强烈自我表达欲",
+        "能制造记忆点",
+        "适合创意包装",
+        "敢于承受尴尬"
+      ],
+      "growthAdvice": [
+        "提升审美和边界感",
+        "把信念感落到作品质量上",
+        "不要只靠造型完成表达"
+      ],
+      "universityLife": [
+        "适合音乐社、街舞社、视频创作、晚会策划",
+        "容易成为校园活动里最难忘的人"
+      ],
+      "majorDirections": [
+        "数字媒体艺术",
+        "音乐制作",
+        "视觉传达",
+        "广播电视编导",
+        "动画",
+        "新媒体艺术"
+      ],
+      "dimensionProfile": {
+        "leadership": 5,
+        "expression": 10,
+        "exploration": 6,
+        "technical": 5,
+        "empathy": 4,
+        "abstractness": 9,
+        "order": 3,
+        "resilience": 7,
+        "execution": 6,
+        "creativity": 9
+      },
+      "radar": {
+        "leadership": 5.4,
+        "execution": 5.8,
+        "creativity": 9.2,
+        "empathy": 4.8,
+        "resilience": 7.4,
+        "abstractness": 9.1
+      },
+      "assets": {
+        "svg": "/assets/characters/嘉豪.svg",
+        "transparentPng": "/assets/characters/jiahao/transparent.png",
+        "cardCover": "/assets/characters/jiahao/card-cover.png",
+        "resultHero": "/assets/characters/jiahao/result-hero.png"
+      }
+    },
+    {
+      "id": "laoda",
+      "code": "ABTI-06",
+      "displayName": "老大",
+      "sourceFile": "老大.svg",
+      "typeName": "胜负执念型",
+      "categoryId": "strategic_command",
+      "rarity": "传说",
+      "prototype": {
+        "kind": "public_figure",
+        "name": "Kobe Bryant / 科比老大",
+        "summary": "长期训练、胜负欲、关键局、领袖精神。",
+        "sourceConfidence": "high",
+        "sourceUrls": [
+          "https://www.nba.com/kobe-bryant-tribute"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "high",
+        "copyrightRisk": "high",
+        "frontendAdvice": "不使用真实球衣商标、队标、肖像和号码版权元素；转译为紫金运动领袖小人。"
+      },
+      "slogan": "你不是在打球，你是在争取被记住的资格。",
+      "summary": "你目标感极强，讨厌平庸，越关键的局越容易爆发。你习惯把人生当成赛季，把每一次机会都当成总决赛。",
+      "tags": [
+        "领导力MAX",
+        "目标导向",
+        "抗压强者",
+        "胜负欲"
+      ],
+      "keywords": [
+        "训练",
+        "冠军",
+        "关键局",
+        "领袖",
+        "复盘"
+      ],
+      "strengths": [
+        "目标清晰",
+        "抗压能力强",
+        "能带队推进",
+        "结果导向"
+      ],
+      "growthAdvice": [
+        "学会倾听",
+        "避免过度自我施压",
+        "不要把所有关系都当比赛"
+      ],
+      "universityLife": [
+        "适合竞赛、学生会、创业项目、体育社团",
+        "容易在团队里自然成为核心"
+      ],
+      "majorDirections": [
+        "体育教育",
+        "运动训练",
+        "管理学",
+        "市场营销",
+        "金融学",
+        "法学"
+      ],
+      "dimensionProfile": {
+        "leadership": 10,
+        "expression": 7,
+        "exploration": 5,
+        "technical": 6,
+        "empathy": 4,
+        "abstractness": 3,
+        "order": 8,
+        "resilience": 10,
+        "execution": 9,
+        "creativity": 7
+      },
+      "radar": {
+        "leadership": 9.6,
+        "execution": 9.3,
+        "creativity": 7.1,
+        "empathy": 6.2,
+        "resilience": 9.2,
+        "abstractness": 4.6
+      },
+      "assets": {
+        "svg": "/assets/characters/老大.svg",
+        "transparentPng": "/assets/characters/laoda/transparent.png",
+        "cardCover": "/assets/characters/laoda/card-cover.png",
+        "resultHero": "/assets/characters/laoda/result-hero.png"
+      }
+    },
+    {
+      "id": "nailong",
+      "code": "ABTI-07",
+      "displayName": "奶蛙",
+      "sourceFile": "奶蛙.svg",
+      "typeName": "呆萌治愈型",
+      "categoryId": "life_healing",
+      "rarity": "普通",
+      "prototype": {
+        "kind": "ip_character",
+        "name": "奶蛙 / Nailoong",
+        "summary": "软萌、乐观、温暖、正能量。",
+        "sourceConfidence": "high",
+        "sourceUrls": [
+          "https://www.nailoong.com/en-us/ipStar/Nailong/"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "low",
+        "copyrightRisk": "high",
+        "frontendAdvice": "上线商用需授权；否则改为原创呆萌龙/治愈型吉祥物。"
+      },
+      "slogan": "你不是没有攻击力，你只是选择用可爱解决问题。",
+      "summary": "你乐观、柔软、愿意陪伴别人。你的优势不在压迫感，而在让身边的人放松下来，重新相信生活可以没那么糟。",
+      "tags": [
+        "治愈",
+        "乐观",
+        "陪伴",
+        "软萌"
+      ],
+      "keywords": [
+        "可爱",
+        "正能量",
+        "吃货",
+        "纯真",
+        "温暖"
+      ],
+      "strengths": [
+        "能缓和紧张气氛",
+        "亲和力强",
+        "适合陪伴和教育",
+        "情绪感染力温和"
+      ],
+      "growthAdvice": [
+        "不要用可爱逃避问题",
+        "学会拒绝不合理请求",
+        "提高任务执行和边界感"
+      ],
+      "universityLife": [
+        "容易成为宿舍吉祥物和社团氛围担当",
+        "适合儿童、文创、心理和教育相关活动"
+      ],
+      "majorDirections": [
+        "学前教育",
+        "心理学",
+        "动画",
+        "文创设计",
+        "儿童教育",
+        "社会工作"
+      ],
+      "dimensionProfile": {
+        "leadership": 3,
+        "expression": 6,
+        "exploration": 6,
+        "technical": 2,
+        "empathy": 10,
+        "abstractness": 6,
+        "order": 4,
+        "resilience": 5,
+        "execution": 5,
+        "creativity": 7
+      },
+      "radar": {
+        "leadership": 3.5,
+        "execution": 5.1,
+        "creativity": 6.9,
+        "empathy": 9.5,
+        "resilience": 5.8,
+        "abstractness": 6.3
+      },
+      "assets": {
+        "svg": "/assets/characters/奶蛙.svg",
+        "transparentPng": "/assets/characters/nailong/transparent.png",
+        "cardCover": "/assets/characters/nailong/card-cover.png",
+        "resultHero": "/assets/characters/nailong/result-hero.png"
+      }
+    },
+    {
+      "id": "xianbei",
+      "code": "ABTI-08",
+      "displayName": "先辈",
+      "sourceFile": "先辈.svg",
+      "typeName": "禁区抽象型",
+      "categoryId": "abstract_zone",
+      "rarity": "史诗",
+      "prototype": {
+        "kind": "internet_meme",
+        "name": "野兽先辈 / 114514 相关迷因",
+        "summary": "成人内容衍生亚文化、数字暗号、禁区二创。",
+        "sourceConfidence": "medium",
+        "sourceUrls": [
+          "https://gengbaike.heyfe.org/memes/text/ye-shou-xian-bei"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "medium",
+        "copyrightRisk": "medium",
+        "contentRisk": "adult_origin",
+        "frontendAdvice": "必须彻底 SFW 化；不要出现成人出处、低俗台词、真实画面和露骨暗示。"
+      },
+      "slogan": "你像一个不能明说的代码，懂的人自然会沉默地点头。",
+      "summary": "你对禁区知识、数字暗号和亚文化符号有强烈敏感度。你不一定外向，但你能在角落里发现别人看不见的梗和隐喻。",
+      "tags": [
+        "神秘代码",
+        "亚文化",
+        "禁区知识",
+        "不可言说"
+      ],
+      "keywords": [
+        "114514",
+        "暗号",
+        "二创",
+        "禁区",
+        "符号"
+      ],
+      "strengths": [
+        "对符号和隐喻敏感",
+        "擅长亚文化研究",
+        "能捕捉群体暗语",
+        "脑洞特殊"
+      ],
+      "growthAdvice": [
+        "控制边界和场合",
+        "不要用冷门梗排斥他人",
+        "把怪知识转化成内容研究能力"
+      ],
+      "universityLife": [
+        "适合鬼畜、影像、符号学、社群文化相关社团",
+        "但需要注意公共表达边界"
+      ],
+      "majorDirections": [
+        "符号学",
+        "网络文化研究",
+        "传媒",
+        "密码学",
+        "社会学",
+        "文化产业管理"
+      ],
+      "dimensionProfile": {
+        "leadership": 2,
+        "expression": 5,
+        "exploration": 6,
+        "technical": 6,
+        "empathy": 2,
+        "abstractness": 10,
+        "order": 3,
+        "resilience": 6,
+        "execution": 4,
+        "creativity": 8
+      },
+      "radar": {
+        "leadership": 2.7,
+        "execution": 4.5,
+        "creativity": 8.1,
+        "empathy": 3.1,
+        "resilience": 6.0,
+        "abstractness": 9.8
+      },
+      "assets": {
+        "svg": "/assets/characters/先辈.svg",
+        "transparentPng": "/assets/characters/xianbei/transparent.png",
+        "cardCover": "/assets/characters/xianbei/card-cover.png",
+        "resultHero": "/assets/characters/xianbei/result-hero.png"
+      }
+    },
+    {
+      "id": "maodie",
+      "code": "ABTI-09",
+      "displayName": "耄耋",
+      "sourceFile": "耄耋.svg",
+      "typeName": "暴躁猫皇型",
+      "categoryId": "life_healing",
+      "rarity": "稀有",
+      "prototype": {
+        "kind": "animal_meme",
+        "name": "圆头耄耋 / 圆头猫爹",
+        "summary": "橘猫、圆头、警觉、哈气、领地意识。",
+        "sourceConfidence": "medium",
+        "sourceUrls": [
+          "https://zh.wikipedia.org/wiki/%E5%9C%86%E5%A4%B4%E7%8C%AB%E7%88%B9",
+          "https://www.zhihu.com/question/1900241532893767433"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "low",
+        "copyrightRisk": "low",
+        "frontendAdvice": "可转译为原创圆头橘猫人格，不直接描摹特定照片。"
+      },
+      "slogan": "你不是脾气差，你只是领地感比别人更有棱角。",
+      "summary": "你边界感强，警觉性高，不喜欢别人突然闯进你的节奏。你看起来冷硬，但一旦建立信任，也会有自己的温柔方式。",
+      "tags": [
+        "领地意识",
+        "警觉",
+        "独立",
+        "外冷内热"
+      ],
+      "keywords": [
+        "圆头",
+        "橘猫",
+        "哈气",
+        "边界",
+        "独处"
+      ],
+      "strengths": [
+        "边界清晰",
+        "独立性强",
+        "警觉性高",
+        "不容易被人带节奏"
+      ],
+      "growthAdvice": [
+        "给他人一点解释机会",
+        "不要把所有靠近都看成入侵",
+        "学会表达需求而不是直接炸毛"
+      ],
+      "universityLife": [
+        "适合独处学习、个人项目、安静宿舍关系",
+        "在熟人圈内会展现反差可爱"
+      ],
+      "majorDirections": [
+        "动物医学",
+        "心理学",
+        "环境科学",
+        "城市治理",
+        "视觉设计"
+      ],
+      "dimensionProfile": {
+        "leadership": 4,
+        "expression": 3,
+        "exploration": 5,
+        "technical": 5,
+        "empathy": 4,
+        "abstractness": 7,
+        "order": 6,
+        "resilience": 7,
+        "execution": 5,
+        "creativity": 6
+      },
+      "radar": {
+        "leadership": 4.0,
+        "execution": 5.3,
+        "creativity": 6.2,
+        "empathy": 4.1,
+        "resilience": 7.5,
+        "abstractness": 7.4
+      },
+      "assets": {
+        "svg": "/assets/characters/耄耋.svg",
+        "transparentPng": "/assets/characters/maodie/transparent.png",
+        "cardCover": "/assets/characters/maodie/card-cover.png",
+        "resultHero": "/assets/characters/maodie/result-hero.png"
+      }
+    },
+    {
+      "id": "wawa",
+      "code": "ABTI-10",
+      "displayName": "瓦瓦",
+      "sourceFile": "瓦瓦.svg",
+      "typeName": "打瓦活跃型",
+      "categoryId": "social_expression",
+      "rarity": "普通",
+      "prototype": {
+        "kind": "internet_meme",
+        "name": "瓦瓦 / 无畏契约相关整活语境",
+        "summary": "游戏语音、抽象互动、反应、节目效果。",
+        "sourceConfidence": "low",
+        "sourceUrls": [
+          "https://www.bilibili.com/video/BV11CWXzTE8X/"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "low",
+        "copyrightRisk": "medium",
+        "frontendAdvice": "建议做成原创战术射击/语音整活玩家，不使用游戏商标和真实主播肖像。"
+      },
+      "slogan": "你不是在开黑，你是在给世界上语音 buff。",
+      "summary": "你反应快，情绪活跃，擅长用互动把团队气氛拉起来。你未必永远最稳，但你能让一局普通游戏变成完整节目。",
+      "tags": [
+        "打瓦",
+        "语音活跃",
+        "整活",
+        "反应快"
+      ],
+      "keywords": [
+        "游戏",
+        "开黑",
+        "弹幕",
+        "语音",
+        "抽象互动"
+      ],
+      "strengths": [
+        "互动能力强",
+        "反应快",
+        "氛围感好",
+        "适合实时内容和游戏场景"
+      ],
+      "growthAdvice": [
+        "提高稳定性",
+        "别让节目效果压过团队目标",
+        "学会复盘技术细节"
+      ],
+      "universityLife": [
+        "适合电竞社、直播运营、赛事解说、线上社群",
+        "容易成为群聊启动器"
+      ],
+      "majorDirections": [
+        "电子竞技运动与管理",
+        "数字媒体",
+        "游戏设计",
+        "新媒体运营",
+        "计算机应用"
+      ],
+      "dimensionProfile": {
+        "leadership": 5,
+        "expression": 9,
+        "exploration": 6,
+        "technical": 6,
+        "empathy": 5,
+        "abstractness": 8,
+        "order": 3,
+        "resilience": 6,
+        "execution": 6,
+        "creativity": 8
+      },
+      "radar": {
+        "leadership": 5.0,
+        "execution": 5.9,
+        "creativity": 7.6,
+        "empathy": 5.1,
+        "resilience": 6.8,
+        "abstractness": 8.2
+      },
+      "assets": {
+        "svg": "/assets/characters/瓦瓦.svg",
+        "transparentPng": "/assets/characters/wawa/transparent.png",
+        "cardCover": "/assets/characters/wawa/card-cover.png",
+        "resultHero": "/assets/characters/wawa/result-hero.png"
+      }
+    },
+    {
+      "id": "diangun",
+      "code": "ABTI-11",
+      "displayName": "电棍",
+      "sourceFile": "电棍.svg",
+      "typeName": "电流嘴炮型",
+      "categoryId": "social_expression",
+      "rarity": "史诗",
+      "prototype": {
+        "kind": "esports_public_figure",
+        "name": "OTTO / DianGun / 侯国玉",
+        "summary": "退役英雄联盟职业选手，后形成直播和梗文化语境。",
+        "sourceConfidence": "high",
+        "sourceUrls": [
+          "https://lol.fandom.com/wiki/OTTO_%28Hou_Guo-Yu%29",
+          "https://liquipedia.net/leagueoflegends/OTTO"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "medium",
+        "copyrightRisk": "medium",
+        "frontendAdvice": "做成原创高语速电竞嘴炮小人，不直接使用真人肖像和平台素材。"
+      },
+      "slogan": "你的语言像电流，走位诡异但总能击中弹幕神经。",
+      "summary": "你思维跳跃、语速快、情绪表达强。你擅长在高强度对线中找到节奏，哪怕逻辑看起来乱窜，也能制造强烈存在感。",
+      "tags": [
+        "嘴炮",
+        "游戏理解",
+        "高语速",
+        "对线"
+      ],
+      "keywords": [
+        "电流",
+        "中单",
+        "直播",
+        "嘴快",
+        "抽象语录"
+      ],
+      "strengths": [
+        "反应敏捷",
+        "语言节奏强",
+        "游戏理解好",
+        "适合即时反馈场景"
+      ],
+      "growthAdvice": [
+        "说话前多做一次结构化",
+        "避免攻击性过强",
+        "把梗感转化为内容表达能力"
+      ],
+      "universityLife": [
+        "适合辩论、电竞、播音、短视频吐槽类内容",
+        "在语音房和社群里存在感极强"
+      ],
+      "majorDirections": [
+        "电子竞技",
+        "播音主持",
+        "数字媒体",
+        "游戏策划",
+        "传播学"
+      ],
+      "dimensionProfile": {
+        "leadership": 5,
+        "expression": 10,
+        "exploration": 5,
+        "technical": 7,
+        "empathy": 3,
+        "abstractness": 9,
+        "order": 2,
+        "resilience": 8,
+        "execution": 6,
+        "creativity": 8
+      },
+      "radar": {
+        "leadership": 5.4,
+        "execution": 5.9,
+        "creativity": 8.2,
+        "empathy": 3.5,
+        "resilience": 8.1,
+        "abstractness": 9.0
+      },
+      "assets": {
+        "svg": "/assets/characters/电棍.svg",
+        "transparentPng": "/assets/characters/diangun/transparent.png",
+        "cardCover": "/assets/characters/diangun/card-cover.png",
+        "resultHero": "/assets/characters/diangun/result-hero.png"
+      }
+    },
+    {
+      "id": "huzi",
+      "code": "ABTI-12",
+      "displayName": "户子",
+      "sourceFile": "户子.svg",
+      "typeName": "现实拷问型",
+      "categoryId": "reality_observation",
+      "rarity": "稀有",
+      "prototype": {
+        "kind": "public_figure",
+        "name": "户晨风",
+        "summary": "街访、购买力测试、观点争议、现实质疑。",
+        "sourceConfidence": "medium",
+        "sourceUrls": [
+          "https://zh.wikipedia.org/wiki/%E6%88%B7%E6%99%A8%E9%A3%8E"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "high",
+        "copyrightRisk": "low",
+        "frontendAdvice": "用街访话筒、现实观察、辩论符号表达，不直接复刻真人肖像和争议言论。"
+      },
+      "slogan": "你不是爱抬杠，你只是想知道现实到底值几块钱。",
+      "summary": "你对现实问题敏感，喜欢追问价格、规则、公平和逻辑。你不满足于表面答案，常常用一个问题把别人拉回现实。",
+      "tags": [
+        "现实感",
+        "质疑",
+        "街访",
+        "辩论"
+      ],
+      "keywords": [
+        "购买力",
+        "街头",
+        "问题",
+        "现实",
+        "拷问"
+      ],
+      "strengths": [
+        "问题意识强",
+        "能发现现实矛盾",
+        "表达锋利",
+        "适合调查和讨论"
+      ],
+      "growthAdvice": [
+        "避免把所有讨论都变成审判",
+        "增强同理心",
+        "区分事实、观点和情绪"
+      ],
+      "universityLife": [
+        "适合新闻采访、社会调研、辩论赛和公共议题讨论",
+        "容易成为宿舍观点输出者"
+      ],
+      "majorDirections": [
+        "社会学",
+        "新闻传播",
+        "公共管理",
+        "法学",
+        "经济学"
+      ],
+      "dimensionProfile": {
+        "leadership": 6,
+        "expression": 8,
+        "exploration": 7,
+        "technical": 6,
+        "empathy": 3,
+        "abstractness": 6,
+        "order": 5,
+        "resilience": 8,
+        "execution": 6,
+        "creativity": 7
+      },
+      "radar": {
+        "leadership": 6.2,
+        "execution": 6.4,
+        "creativity": 6.8,
+        "empathy": 3.8,
+        "resilience": 8.0,
+        "abstractness": 6.6
+      },
+      "assets": {
+        "svg": "/assets/characters/户子.svg",
+        "transparentPng": "/assets/characters/huzi/transparent.png",
+        "cardCover": "/assets/characters/huzi/card-cover.png",
+        "resultHero": "/assets/characters/huzi/result-hero.png"
+      }
+    },
+    {
+      "id": "yujie",
+      "code": "ABTI-13",
+      "displayName": "雨姐",
+      "sourceFile": "雨姐.svg",
+      "typeName": "烟火组织型",
+      "categoryId": "life_healing",
+      "rarity": "稀有",
+      "prototype": {
+        "kind": "public_figure",
+        "name": "东北雨姐",
+        "summary": "乡村生活、家常美食、直播带货、烟火气。",
+        "sourceConfidence": "high",
+        "sourceUrls": [
+          "https://www.peopleapp.com/column/30046936619-500005828050"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "high",
+        "copyrightRisk": "low",
+        "frontendAdvice": "不要强化争议事件，转译为烟火气、生活组织力、豪爽人格。"
+      },
+      "slogan": "你能把一锅饭做成一场团建，把生活过成热闹现场。",
+      "summary": "你有很强的生活组织力和人情味，擅长把人聚起来、把事安排好。你相信实际行动比空谈更重要。",
+      "tags": [
+        "烟火气",
+        "豪爽",
+        "带队",
+        "家常"
+      ],
+      "keywords": [
+        "东北",
+        "厨房",
+        "大锅饭",
+        "直播",
+        "乡村"
+      ],
+      "strengths": [
+        "生活执行力强",
+        "会照顾人",
+        "组织氛围好",
+        "适合落地型事务"
+      ],
+      "growthAdvice": [
+        "注意信息透明和专业边界",
+        "不要只凭热情推进事情",
+        "提升规范意识"
+      ],
+      "universityLife": [
+        "容易成为宿舍大管家、班级活动负责人、社团后勤核心"
+      ],
+      "majorDirections": [
+        "食品科学",
+        "农学",
+        "电子商务",
+        "社会工作",
+        "旅游管理",
+        "市场营销"
+      ],
+      "dimensionProfile": {
+        "leadership": 7,
+        "expression": 7,
+        "exploration": 5,
+        "technical": 4,
+        "empathy": 8,
+        "abstractness": 4,
+        "order": 6,
+        "resilience": 7,
+        "execution": 8,
+        "creativity": 6
+      },
+      "radar": {
+        "leadership": 7.1,
+        "execution": 8.2,
+        "creativity": 5.8,
+        "empathy": 8.0,
+        "resilience": 7.4,
+        "abstractness": 4.5
+      },
+      "assets": {
+        "svg": "/assets/characters/雨姐.svg",
+        "transparentPng": "/assets/characters/yujie/transparent.png",
+        "cardCover": "/assets/characters/yujie/card-cover.png",
+        "resultHero": "/assets/characters/yujie/result-hero.png"
+      }
+    },
+    {
+      "id": "lili",
+      "code": "ABTI-14",
+      "displayName": "丽丽",
+      "sourceFile": "丽丽.svg",
+      "typeName": "拷打输出型",
+      "categoryId": "social_expression",
+      "rarity": "普通",
+      "prototype": {
+        "kind": "internet_meme",
+        "name": "丽丽 / 直播PK拷打语境",
+        "summary": "语言输出、冲突、直播拷打、嘴强。",
+        "sourceConfidence": "low",
+        "sourceUrls": []
+      },
+      "safety": {
+        "publicFigureRisk": "medium",
+        "copyrightRisk": "low",
+        "frontendAdvice": "做成夸张嘴炮人格，减少真人攻击性和羞辱表达。"
+      },
+      "slogan": "你的沉默不是金，你的输出才是核武器。",
+      "summary": "你表达直接，遇到不合理的事会立刻开麦。你适合需要辩驳、控场和表达态度的场景，但也要小心把沟通变成单方面拷打。",
+      "tags": [
+        "嘴强",
+        "拷打",
+        "反击",
+        "直播感"
+      ],
+      "keywords": [
+        "PK",
+        "开麦",
+        "语言压迫",
+        "冲突",
+        "弹幕"
+      ],
+      "strengths": [
+        "表达有压迫感",
+        "不怕冲突",
+        "反应快",
+        "能快速指出问题"
+      ],
+      "growthAdvice": [
+        "把攻击改成论证",
+        "给别人留出回应空间",
+        "控制语气强度"
+      ],
+      "universityLife": [
+        "适合辩论队、主持、直播、市场推广和表达型社团"
+      ],
+      "majorDirections": [
+        "播音主持",
+        "传播学",
+        "法学",
+        "市场营销",
+        "公共关系"
+      ],
+      "dimensionProfile": {
+        "leadership": 5,
+        "expression": 10,
+        "exploration": 4,
+        "technical": 4,
+        "empathy": 2,
+        "abstractness": 7,
+        "order": 3,
+        "resilience": 8,
+        "execution": 5,
+        "creativity": 6
+      },
+      "radar": {
+        "leadership": 5.5,
+        "execution": 5.4,
+        "creativity": 6.5,
+        "empathy": 2.8,
+        "resilience": 8.0,
+        "abstractness": 7.5
+      },
+      "assets": {
+        "svg": "/assets/characters/丽丽.svg",
+        "transparentPng": "/assets/characters/lili/transparent.png",
+        "cardCover": "/assets/characters/lili/card-cover.png",
+        "resultHero": "/assets/characters/lili/result-hero.png"
+      }
+    },
+    {
+      "id": "penguin",
+      "code": "ABTI-15",
+      "displayName": "企鹅",
+      "sourceFile": "企鹅.svg",
+      "typeName": "咕嘎合群型",
+      "categoryId": "life_healing",
+      "rarity": "普通",
+      "prototype": {
+        "kind": "animal_meme",
+        "name": "凑企鹅 / 咕咕嘎嘎企鹅梗",
+        "summary": "无厘头、可爱陪伴、群体互动。",
+        "sourceConfidence": "low",
+        "sourceUrls": [
+          "https://www.sohu.com/a/998172801_121124833"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "low",
+        "copyrightRisk": "medium",
+        "frontendAdvice": "建议用原创企鹅小人，不直接使用二创源图或特定角色融合形象。"
+      },
+      "slogan": "你不一定解释得清自己，但你能咕嘎进所有人的心里。",
+      "summary": "你是低攻击性的群体陪伴者，喜欢用可爱、重复、无意义但有温度的方式连接别人。你不追求宏大表达，却能制造稳定亲密感。",
+      "tags": [
+        "合群",
+        "无厘头",
+        "陪伴",
+        "可爱"
+      ],
+      "keywords": [
+        "企鹅",
+        "咕嘎",
+        "群聊",
+        "贴贴",
+        "氛围"
+      ],
+      "strengths": [
+        "亲近感强",
+        "适合社群陪伴",
+        "能降低关系压力",
+        "有轻松幽默感"
+      ],
+      "growthAdvice": [
+        "不要用装傻回避真实需求",
+        "提高主动表达能力",
+        "建立更清晰的个人主张"
+      ],
+      "universityLife": [
+        "容易成为群聊表情包中心和宿舍气氛软垫",
+        "适合社群运营和文创活动"
+      ],
+      "majorDirections": [
+        "动画",
+        "文创设计",
+        "幼教",
+        "社群运营",
+        "品牌设计"
+      ],
+      "dimensionProfile": {
+        "leadership": 2,
+        "expression": 5,
+        "exploration": 5,
+        "technical": 2,
+        "empathy": 9,
+        "abstractness": 8,
+        "order": 4,
+        "resilience": 4,
+        "execution": 4,
+        "creativity": 7
+      },
+      "radar": {
+        "leadership": 2.5,
+        "execution": 4.0,
+        "creativity": 6.9,
+        "empathy": 8.7,
+        "resilience": 4.5,
+        "abstractness": 8.4
+      },
+      "assets": {
+        "svg": "/assets/characters/企鹅.svg",
+        "transparentPng": "/assets/characters/penguin/transparent.png",
+        "cardCover": "/assets/characters/penguin/card-cover.png",
+        "resultHero": "/assets/characters/penguin/result-hero.png"
+      }
+    },
+    {
+      "id": "sakugawa",
+      "code": "ABTI-16",
+      "displayName": "咲川",
+      "sourceFile": "咲川.svg",
+      "typeName": "抽象背锅型",
+      "categoryId": "abstract_zone",
+      "rarity": "史诗",
+      "prototype": {
+        "kind": "public_figure",
+        "name": "孙笑川 / 抽象文化",
+        "summary": "直播、抽象文化、背锅、亚文化传播。",
+        "sourceConfidence": "medium",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Sun_Xiaochuan"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "high",
+        "copyrightRisk": "low",
+        "frontendAdvice": "使用抽象背锅、弹幕、反讽符号，不直接复刻真人肖像或攻击性语录。"
+      },
+      "slogan": "你不一定做了什么，但弹幕已经觉得是你干的。",
+      "summary": "你自带反讽和抽象气场，常常成为群体情绪投射的中心。你对梗文化有极强感知，能把误会、背锅和自嘲变成传播燃料。",
+      "tags": [
+        "背锅",
+        "反讽",
+        "抽象",
+        "亚文化"
+      ],
+      "keywords": [
+        "抽象",
+        "弹幕",
+        "嗨粉",
+        "反串",
+        "背锅"
+      ],
+      "strengths": [
+        "梗感强",
+        "能理解亚文化传播",
+        "反讽能力强",
+        "承受误解的能力高"
+      ],
+      "growthAdvice": [
+        "不要把自嘲变成自毁",
+        "在公共表达中建立边界",
+        "把梗文化转化为作品能力"
+      ],
+      "universityLife": [
+        "适合鬼畜、短视频、社群运营、评论文化观察",
+        "也适合做亚文化研究型内容"
+      ],
+      "majorDirections": [
+        "网络传播",
+        "喜剧创作",
+        "社会学",
+        "文化产业管理",
+        "数字媒体"
+      ],
+      "dimensionProfile": {
+        "leadership": 3,
+        "expression": 7,
+        "exploration": 6,
+        "technical": 4,
+        "empathy": 3,
+        "abstractness": 10,
+        "order": 2,
+        "resilience": 8,
+        "execution": 4,
+        "creativity": 9
+      },
+      "radar": {
+        "leadership": 3.0,
+        "execution": 4.5,
+        "creativity": 8.9,
+        "empathy": 3.7,
+        "resilience": 8.5,
+        "abstractness": 10.0
+      },
+      "assets": {
+        "svg": "/assets/characters/咲川.svg",
+        "transparentPng": "/assets/characters/sakugawa/transparent.png",
+        "cardCover": "/assets/characters/sakugawa/card-cover.png",
+        "resultHero": "/assets/characters/sakugawa/result-hero.png"
+      }
+    },
+    {
+      "id": "klee",
+      "code": "ABTI-17",
+      "displayName": "可莉",
+      "sourceFile": "可莉.svg",
+      "typeName": "爆破童心型",
+      "categoryId": "life_healing",
+      "rarity": "传说",
+      "prototype": {
+        "kind": "game_character",
+        "name": "Klee / 原神火花骑士",
+        "summary": "火元素、炸弹、活泼童心、冒险。",
+        "sourceConfidence": "medium",
+        "sourceUrls": [
+          "https://genshin-impact.fandom.com/wiki/Klee/Profile"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "low",
+        "copyrightRisk": "high",
+        "frontendAdvice": "商用需授权；否则改为原创爆破童心型角色，保留好奇、火花、冒险，不复刻原角色。"
+      },
+      "slogan": "你的好奇心不是小火花，是随时可能点亮全场的爆破实验。",
+      "summary": "你充满好奇、行动快、喜欢把世界当成实验场。你适合创造、探索和动手实践，但也需要学会在冲动之前确认安全边界。",
+      "tags": [
+        "好奇心",
+        "爆破感",
+        "童心",
+        "创意冒险"
+      ],
+      "keywords": [
+        "火花",
+        "实验",
+        "炸弹",
+        "冒险",
+        "想象力"
+      ],
+      "strengths": [
+        "创造力强",
+        "行动积极",
+        "探索新事物",
+        "情绪感染力高"
+      ],
+      "growthAdvice": [
+        "先确认安全再行动",
+        "把灵感整理成作品",
+        "学习流程和责任意识"
+      ],
+      "universityLife": [
+        "适合创意社团、游戏开发、动画、科普、儿童教育和实验课程"
+      ],
+      "majorDirections": [
+        "游戏设计",
+        "动画",
+        "化学科普",
+        "学前教育",
+        "艺术设计",
+        "数字媒体艺术"
+      ],
+      "dimensionProfile": {
+        "leadership": 4,
+        "expression": 8,
+        "exploration": 10,
+        "technical": 5,
+        "empathy": 7,
+        "abstractness": 8,
+        "order": 2,
+        "resilience": 6,
+        "execution": 6,
+        "creativity": 10
+      },
+      "radar": {
+        "leadership": 4.8,
+        "execution": 6.5,
+        "creativity": 9.6,
+        "empathy": 7.5,
+        "resilience": 6.3,
+        "abstractness": 8.5
+      },
+      "assets": {
+        "svg": "/assets/characters/可莉.svg",
+        "transparentPng": "/assets/characters/klee/transparent.png",
+        "cardCover": "/assets/characters/klee/card-cover.png",
+        "resultHero": "/assets/characters/klee/result-hero.png"
+      }
+    },
+    {
+      "id": "jiangjun",
+      "code": "ABTI-18",
+      "displayName": "将军",
+      "sourceFile": "将军.svg",
+      "typeName": "宏大指令型",
+      "categoryId": "strategic_command",
+      "rarity": "传说",
+      "prototype": {
+        "kind": "political_public_figure",
+        "name": "金正恩 / 将军文学符号",
+        "summary": "权威、秩序、宏大叙事、发号施令。",
+        "sourceConfidence": "high",
+        "sourceUrls": [
+          "https://www.britannica.com/biography/Kim-Jong-Eun"
+        ]
+      },
+      "safety": {
+        "publicFigureRisk": "high",
+        "copyrightRisk": "low",
+        "politicalRisk": "high",
+        "frontendAdvice": "强烈建议符号化为原创‘宏大指令型’角色，不做现实政治评价，不复刻真人肖像。"
+      },
+      "slogan": "你不是在安排今天的任务，你是在部署一项历史工程。",
+      "summary": "你喜欢统一口径、制定规则、明确目标。你能把零散任务组织成宏大叙事，但也要小心把每件小事都讲成不可违抗的指令。",
+      "tags": [
+        "宏大叙事",
+        "权威感",
+        "规则",
+        "动员"
+      ],
+      "keywords": [
+        "讲台",
+        "命令",
+        "标语",
+        "统一",
+        "秩序"
+      ],
+      "strengths": [
+        "组织能力强",
+        "目标明确",
+        "规则意识强",
+        "能快速动员资源"
+      ],
+      "growthAdvice": [
+        "减少控制欲",
+        "给他人表达空间",
+        "把权威变成服务而非压迫"
+      ],
+      "universityLife": [
+        "适合学生组织、辩论、公共管理和大型活动统筹",
+        "容易成为定规则的人"
+      ],
+      "majorDirections": [
+        "政治学",
+        "公共管理",
+        "国际关系",
+        "行政管理",
+        "法学",
+        "战略管理"
+      ],
+      "dimensionProfile": {
+        "leadership": 10,
+        "expression": 7,
+        "exploration": 3,
+        "technical": 5,
+        "empathy": 2,
+        "abstractness": 5,
+        "order": 10,
+        "resilience": 8,
+        "execution": 9,
+        "creativity": 5
+      },
+      "radar": {
+        "leadership": 9.7,
+        "execution": 8.9,
+        "creativity": 5.2,
+        "empathy": 2.9,
+        "resilience": 8.2,
+        "abstractness": 5.5
+      },
+      "assets": {
+        "svg": "/assets/characters/将军.svg",
+        "transparentPng": "/assets/characters/jiangjun/transparent.png",
+        "cardCover": "/assets/characters/jiangjun/card-cover.png",
+        "resultHero": "/assets/characters/jiangjun/result-hero.png"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "single_choice",
+      "scene": "小组作业",
+      "title": "当你和同学合作完成一个重要大学项目时，你更倾向于？",
+      "subtitle": "选择最符合你日常行为的一项。",
+      "options": [
+        {
+          "key": "A",
+          "text": "先定目标、分任务、盯进度，确保最后能赢",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 3,
+            "order": 2,
+            "resilience": 1
+          },
+          "personalityDelta": {
+            "laoda": 3,
+            "jiangjun": 2,
+            "uluru": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "提出新点子，让项目看起来和别人完全不一样",
+          "description": "",
+          "dimensionDelta": {
+            "creativity": 3,
+            "expression": 2,
+            "abstractness": 2
+          },
+          "personalityDelta": {
+            "klee": 2,
+            "jiahao": 3,
+            "sakugawa": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "默默研究技术细节，把最难的部分啃下来",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 3,
+            "order": 1,
+            "resilience": 1
+          },
+          "personalityDelta": {
+            "jiangping": 3,
+            "diangun": 1,
+            "uluru": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "观察每个人状态，尽量让团队别吵起来",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 3,
+            "order": 1
+          },
+          "personalityDelta": {
+            "nailong": 3,
+            "penguin": 2,
+            "yujie": 1
+          }
+        }
+      ],
+      "ui": {
+        "layout": "card_grid",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q02",
+      "type": "single_choice",
+      "scene": "宿舍关系",
+      "title": "如果宿舍里出现矛盾，你通常会怎么做？",
+      "subtitle": "别选最正确的，选最像你的。",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接开会，把规则讲清楚，谁的问题谁改",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 2,
+            "order": 3
+          },
+          "personalityDelta": {
+            "jiangjun": 3,
+            "uluru": 2
+          }
+        },
+        {
+          "key": "B",
+          "text": "先听大家怎么想，再找一个折中的办法",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 3,
+            "order": 1
+          },
+          "personalityDelta": {
+            "nailong": 2,
+            "penguin": 2,
+            "yujie": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "忍到忍不了，然后开始高强度输出",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "resilience": 2,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "lili": 3,
+            "diangun": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "默默拉开距离，守住自己的私人领地",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": -1,
+            "order": 1,
+            "resilience": 2
+          },
+          "personalityDelta": {
+            "maodie": 3,
+            "dingzhen": 1
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q03",
+      "type": "single_choice",
+      "scene": "社团招新",
+      "title": "社团招新时，你最可能扮演什么角色？",
+      "subtitle": "大学人格往往从摊位前就暴露了。",
+      "options": [
+        {
+          "key": "A",
+          "text": "拿着喇叭激情拉人，把现场气氛带起来",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "leadership": 1
+          },
+          "personalityDelta": {
+            "jiahao": 2,
+            "wawa": 3,
+            "lili": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "负责做海报、剪视频、调音乐，让摊位更有记忆点",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 2,
+            "abstractness": 2,
+            "technical": 1
+          },
+          "personalityDelta": {
+            "jiahao": 3,
+            "klee": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "负责后勤、物资、排班，不让现场乱掉",
+          "description": "",
+          "dimensionDelta": {
+            "order": 3,
+            "empathy": 1,
+            "execution": 2
+          },
+          "personalityDelta": {
+            "yujie": 3,
+            "uluru": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "坐在旁边观察，看这个社团到底有没有前途",
+          "description": "",
+          "dimensionDelta": {
+            "exploration": 1,
+            "technical": 1,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "huzi": 3,
+            "sakugawa": 2
+          }
+        }
+      ],
+      "ui": {
+        "layout": "card_grid",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q04",
+      "type": "single_choice",
+      "scene": "期末复习",
+      "title": "临近期末，你的复习状态最像哪一种？",
+      "subtitle": "复习方式就是人格显影剂。",
+      "options": [
+        {
+          "key": "A",
+          "text": "制定计划，按章节推进，最后三天进入冲刺模式",
+          "description": "",
+          "dimensionDelta": {
+            "order": 3,
+            "resilience": 2,
+            "leadership": 1
+          },
+          "personalityDelta": {
+            "laoda": 2,
+            "jiangjun": 2
+          }
+        },
+        {
+          "key": "B",
+          "text": "看到难题反而兴奋，越复杂越想研究",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 3,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "jiangping": 3,
+            "uluru": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "一边复习一边开语音，靠互动维持注意力",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 2,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "wawa": 3,
+            "diangun": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "先睡一觉，醒来再说，状态比计划重要",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 1,
+            "exploration": 1,
+            "order": -1
+          },
+          "personalityDelta": {
+            "nailong": 2,
+            "dingzhen": 2
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q05",
+      "type": "single_choice",
+      "scene": "课堂点名",
+      "title": "老师突然点你回答问题，你会？",
+      "subtitle": "关键时刻，选择你的开场方式。",
+      "options": [
+        {
+          "key": "A",
+          "text": "就算不会也先组织语言，不能输在气势",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 2,
+            "resilience": 3,
+            "expression": 1
+          },
+          "personalityDelta": {
+            "laoda": 3,
+            "lili": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "认真拆解题意，尝试给一个逻辑答案",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 3,
+            "order": 1
+          },
+          "personalityDelta": {
+            "jiangping": 3,
+            "huzi": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "开始尴尬但自信地表演，气氛突然变怪",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "abstractness": 3
+          },
+          "personalityDelta": {
+            "jiahao": 3,
+            "sakugawa": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "小声回答，能过就过，不想被太多人注意",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 1,
+            "expression": -1
+          },
+          "personalityDelta": {
+            "penguin": 2,
+            "maodie": 2
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": false
+      }
+    },
+    {
+      "id": "Q06",
+      "type": "single_choice",
+      "scene": "专业选择",
+      "title": "选专业时，你最看重什么？",
+      "subtitle": "这里会影响后续专业推荐权重。",
+      "options": [
+        {
+          "key": "A",
+          "text": "未来能不能赢，能不能有上升空间",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 2,
+            "resilience": 2,
+            "order": 1
+          },
+          "personalityDelta": {
+            "laoda": 3,
+            "huzi": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "能不能表达自己，做出有风格的作品",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "jiahao": 3,
+            "klee": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "能不能研究复杂问题，越难越有成就感",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 3,
+            "resilience": 1
+          },
+          "personalityDelta": {
+            "jiangping": 3,
+            "diangun": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "能不能过得舒服、自然、稳定一点",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 2,
+            "exploration": 1,
+            "order": 1
+          },
+          "personalityDelta": {
+            "dingzhen": 3,
+            "nailong": 2
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q07",
+      "type": "single_choice",
+      "scene": "拖延队友",
+      "title": "小组里有人一直拖后腿，你会？",
+      "subtitle": "团队压力测试题。",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接接管任务，把结果先保住",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 3,
+            "resilience": 2,
+            "order": 1
+          },
+          "personalityDelta": {
+            "laoda": 3,
+            "uluru": 2
+          }
+        },
+        {
+          "key": "B",
+          "text": "当场指出问题，让他知道事情严重性",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "resilience": 2
+          },
+          "personalityDelta": {
+            "lili": 3,
+            "diangun": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "重排流程，让他做最不影响大局的部分",
+          "description": "",
+          "dimensionDelta": {
+            "order": 3,
+            "technical": 1
+          },
+          "personalityDelta": {
+            "jiangjun": 3,
+            "uluru": 3
+          }
+        },
+        {
+          "key": "D",
+          "text": "先安抚对方，再想办法补救",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 3,
+            "order": 1
+          },
+          "personalityDelta": {
+            "nailong": 2,
+            "yujie": 3
+          }
+        }
+      ],
+      "ui": {
+        "layout": "card_grid",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q08",
+      "type": "single_choice",
+      "scene": "活动预算",
+      "title": "你负责一次校园活动预算，你会怎么做？",
+      "subtitle": "钱花在哪，性格就藏在哪。",
+      "options": [
+        {
+          "key": "A",
+          "text": "用表格列清楚每笔钱，不允许糊涂账",
+          "description": "",
+          "dimensionDelta": {
+            "order": 3,
+            "technical": 1
+          },
+          "personalityDelta": {
+            "jiangjun": 2,
+            "huzi": 2,
+            "uluru": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "先把舞台效果做出来，预算后面再想办法",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "jiahao": 3,
+            "klee": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "找赞助、谈资源，把活动办得更大",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 3,
+            "expression": 1
+          },
+          "personalityDelta": {
+            "laoda": 2,
+            "huzi": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "先保证大家吃饱喝好，氛围不能冷",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 3,
+            "execution": 1
+          },
+          "personalityDelta": {
+            "yujie": 3,
+            "nailong": 2
+          }
+        }
+      ],
+      "ui": {
+        "layout": "card_grid",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q09",
+      "type": "single_choice",
+      "scene": "集体出游",
+      "title": "大学第一次集体出游，你更想选？",
+      "subtitle": "你向往的地方，也是你的能量来源。",
+      "options": [
+        {
+          "key": "A",
+          "text": "高原、草地、风、马，越自然越好",
+          "description": "",
+          "dimensionDelta": {
+            "exploration": 3,
+            "empathy": 1
+          },
+          "personalityDelta": {
+            "dingzhen": 3,
+            "klee": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "城市边角、小店、路人故事，最好能拍成纪录片",
+          "description": "",
+          "dimensionDelta": {
+            "exploration": 2,
+            "expression": 1,
+            "technical": 1
+          },
+          "personalityDelta": {
+            "huzi": 3,
+            "sakugawa": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "电玩城、网吧、密室，大家一起开黑最有意思",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 2,
+            "abstractness": 2
+          },
+          "personalityDelta": {
+            "wawa": 3,
+            "diangun": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "农家乐、大锅饭、热热闹闹坐一桌",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 3,
+            "order": 1
+          },
+          "personalityDelta": {
+            "yujie": 3,
+            "nailong": 2
+          }
+        }
+      ],
+      "ui": {
+        "layout": "image_choice",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q10",
+      "type": "single_choice",
+      "scene": "朋友圈",
+      "title": "你最可能发什么朋友圈？",
+      "subtitle": "社交平台是人格的投影仪。",
+      "options": [
+        {
+          "key": "A",
+          "text": "“努力不会背叛你。”配一张训练或学习图",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 2,
+            "resilience": 2,
+            "order": 1
+          },
+          "personalityDelta": {
+            "laoda": 3,
+            "jiangjun": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "一段看不懂但很有氛围的音乐或舞台视频",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "abstractness": 2
+          },
+          "personalityDelta": {
+            "jiahao": 3,
+            "wawa": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "一大段对现实问题的观察和吐槽",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 2,
+            "technical": 1,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "huzi": 3,
+            "sakugawa": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "一张猫、企鹅或可爱表情包，什么都不解释",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 2,
+            "abstractness": 2
+          },
+          "personalityDelta": {
+            "maodie": 2,
+            "penguin": 3,
+            "nailong": 1
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q11",
+      "type": "single_choice",
+      "scene": "规则挑战",
+      "title": "面对学校里一条你觉得不合理的规则，你会？",
+      "subtitle": "规则面前，ABTI 会显形。",
+      "options": [
+        {
+          "key": "A",
+          "text": "研究规则漏洞，在边界内找到最优解",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 3,
+            "order": 2,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "uluru": 3,
+            "diangun": 2
+          }
+        },
+        {
+          "key": "B",
+          "text": "直接质疑：这条规则到底服务了谁？",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "technical": 1,
+            "resilience": 1
+          },
+          "personalityDelta": {
+            "huzi": 3,
+            "lili": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "先服从，等有能力再改变",
+          "description": "",
+          "dimensionDelta": {
+            "order": 3,
+            "resilience": 1
+          },
+          "personalityDelta": {
+            "jiangjun": 2,
+            "laoda": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "不参与，保持距离，别影响我生活",
+          "description": "",
+          "dimensionDelta": {
+            "exploration": 1,
+            "order": -1,
+            "resilience": 1
+          },
+          "personalityDelta": {
+            "dingzhen": 2,
+            "maodie": 3
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": false
+      }
+    },
+    {
+      "id": "Q12",
+      "type": "single_choice",
+      "scene": "演讲开场",
+      "title": "如果必须上台做一次演讲，你会怎么开场？",
+      "subtitle": "第一句话决定人格浓度。",
+      "options": [
+        {
+          "key": "A",
+          "text": "“今天，我们要解决一个决定未来的问题。”",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 3,
+            "order": 2,
+            "expression": 1
+          },
+          "personalityDelta": {
+            "jiangjun": 3,
+            "laoda": 2
+          }
+        },
+        {
+          "key": "B",
+          "text": "“我先说结论，这事很离谱。”",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "technical": 1,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "huzi": 2,
+            "diangun": 3
+          }
+        },
+        {
+          "key": "C",
+          "text": "直接放音乐或视频，用氛围把大家带进去",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "abstractness": 2,
+            "creativity": 2
+          },
+          "personalityDelta": {
+            "jiahao": 3,
+            "klee": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "用一个真实小故事慢慢讲",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 3,
+            "expression": 1
+          },
+          "personalityDelta": {
+            "dingzhen": 2,
+            "yujie": 2,
+            "nailong": 1
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q13",
+      "type": "single_choice",
+      "scene": "被质疑",
+      "title": "被别人质疑能力时，你最接近哪种反应？",
+      "subtitle": "真正的防御姿态会在这里出现。",
+      "options": [
+        {
+          "key": "A",
+          "text": "不解释，直接拿结果打脸",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 2,
+            "resilience": 3
+          },
+          "personalityDelta": {
+            "laoda": 3,
+            "uluru": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "用数据、证据和逻辑一点点说明",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 3,
+            "order": 1
+          },
+          "personalityDelta": {
+            "jiangping": 3,
+            "huzi": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "当场反击，谁也别想白拷打我",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "resilience": 2
+          },
+          "personalityDelta": {
+            "lili": 3,
+            "diangun": 3
+          }
+        },
+        {
+          "key": "D",
+          "text": "先躲开，等情绪过去再处理",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 1,
+            "resilience": -1
+          },
+          "personalityDelta": {
+            "maodie": 2,
+            "penguin": 2
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": false
+      }
+    },
+    {
+      "id": "Q14",
+      "type": "single_choice",
+      "scene": "压力恢复",
+      "title": "压力最大的时候，你通常会？",
+      "subtitle": "恢复方式决定你的底层能量。",
+      "options": [
+        {
+          "key": "A",
+          "text": "继续训练，越难越不能停",
+          "description": "",
+          "dimensionDelta": {
+            "resilience": 3,
+            "leadership": 2,
+            "order": 1
+          },
+          "personalityDelta": {
+            "laoda": 3,
+            "liangzi": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "找一个安静地方，把复杂想法写下来",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 2,
+            "abstractness": 2
+          },
+          "personalityDelta": {
+            "jiangping": 2,
+            "xianbei": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "找朋友聊天、吃点东西、缓一缓",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 3
+          },
+          "personalityDelta": {
+            "nailong": 3,
+            "yujie": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "玩游戏或刷视频，让大脑先断电",
+          "description": "",
+          "dimensionDelta": {
+            "abstractness": 2,
+            "expression": 1
+          },
+          "personalityDelta": {
+            "wawa": 2,
+            "sakugawa": 3
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q15",
+      "type": "single_choice",
+      "scene": "教室座位",
+      "title": "你在教室里最喜欢坐哪里？",
+      "subtitle": "座位选择是一种微型人生战略。",
+      "options": [
+        {
+          "key": "A",
+          "text": "前排中间，信息最全，也方便掌控节奏",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 3,
+            "order": 2
+          },
+          "personalityDelta": {
+            "laoda": 2,
+            "jiangjun": 3
+          }
+        },
+        {
+          "key": "B",
+          "text": "中后排，能观察全场，还不容易被盯上",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 1,
+            "abstractness": 1,
+            "resilience": 1
+          },
+          "personalityDelta": {
+            "huzi": 2,
+            "maodie": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "靠窗，能看到天空，心情比较自由",
+          "description": "",
+          "dimensionDelta": {
+            "exploration": 3,
+            "empathy": 1
+          },
+          "personalityDelta": {
+            "dingzhen": 3,
+            "klee": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "最后排角落，耳机一戴就是自己的世界",
+          "description": "",
+          "dimensionDelta": {
+            "abstractness": 2,
+            "expression": 1
+          },
+          "personalityDelta": {
+            "jiahao": 2,
+            "diangun": 2,
+            "xianbei": 1
+          }
+        }
+      ],
+      "ui": {
+        "layout": "image_choice",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q16",
+      "type": "single_choice",
+      "scene": "志愿信息",
+      "title": "你查高考志愿信息时，最先看什么？",
+      "subtitle": "这里会影响专业方向权重。",
+      "options": [
+        {
+          "key": "A",
+          "text": "分数线、位次、就业率，先算赢面",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 2,
+            "order": 2,
+            "resilience": 1
+          },
+          "personalityDelta": {
+            "laoda": 2,
+            "huzi": 3
+          }
+        },
+        {
+          "key": "B",
+          "text": "专业课程表，看它到底学什么",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 3,
+            "order": 1
+          },
+          "personalityDelta": {
+            "jiangping": 2,
+            "uluru": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "城市环境、生活氛围、校园风景",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 2,
+            "exploration": 2
+          },
+          "personalityDelta": {
+            "dingzhen": 2,
+            "nailong": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "有没有舞台、社团、作品展示机会",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "jiahao": 3,
+            "klee": 2
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q17",
+      "type": "single_choice",
+      "scene": "学习动力",
+      "title": "你的学习动力通常来自哪里？",
+      "subtitle": "真正的动力比短期热血更重要。",
+      "options": [
+        {
+          "key": "A",
+          "text": "排名、奖项、被认可，我想证明自己",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 2,
+            "resilience": 3,
+            "expression": 1
+          },
+          "personalityDelta": {
+            "laoda": 3,
+            "liangzi": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "弄懂一个复杂问题本身就很爽",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 3,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "jiangping": 3,
+            "diangun": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "能把学到的东西做成作品或表演",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "abstractness": 2
+          },
+          "personalityDelta": {
+            "jiahao": 2,
+            "klee": 3
+          }
+        },
+        {
+          "key": "D",
+          "text": "能让自己和身边人过得更好",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 3,
+            "order": 1
+          },
+          "personalityDelta": {
+            "nailong": 2,
+            "yujie": 3
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q18",
+      "type": "single_choice",
+      "scene": "周末安排",
+      "title": "一个没有安排的周末，你最可能？",
+      "subtitle": "空闲时间最能暴露人格。",
+      "options": [
+        {
+          "key": "A",
+          "text": "训练、运动、复盘，给自己加一课",
+          "description": "",
+          "dimensionDelta": {
+            "resilience": 3,
+            "order": 2
+          },
+          "personalityDelta": {
+            "laoda": 3,
+            "uluru": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "剪视频、打游戏、做梗图，产出点东西",
+          "description": "",
+          "dimensionDelta": {
+            "abstractness": 3,
+            "expression": 2,
+            "technical": 1
+          },
+          "personalityDelta": {
+            "wawa": 2,
+            "sakugawa": 3,
+            "diangun": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "去自然里走走，暂时离开城市噪音",
+          "description": "",
+          "dimensionDelta": {
+            "exploration": 3,
+            "empathy": 1
+          },
+          "personalityDelta": {
+            "dingzhen": 3,
+            "maodie": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "做饭、聚餐、收拾房间，把生活捋顺",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 3,
+            "order": 2
+          },
+          "personalityDelta": {
+            "yujie": 3,
+            "nailong": 2
+          }
+        }
+      ],
+      "ui": {
+        "layout": "image_choice",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q19",
+      "type": "single_choice",
+      "scene": "社交恢复",
+      "title": "你社交能量耗尽时，会怎么恢复？",
+      "subtitle": "恢复方式决定你的默认系统。",
+      "options": [
+        {
+          "key": "A",
+          "text": "戴上帽子或耳机，进入“请勿打扰”模式",
+          "description": "",
+          "dimensionDelta": {
+            "abstractness": 1,
+            "resilience": 1
+          },
+          "personalityDelta": {
+            "jiahao": 2,
+            "maodie": 3
+          }
+        },
+        {
+          "key": "B",
+          "text": "看猫、企鹅、奶蛙这种可爱东西续命",
+          "description": "",
+          "dimensionDelta": {
+            "empathy": 3,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "penguin": 3,
+            "nailong": 3
+          }
+        },
+        {
+          "key": "C",
+          "text": "去一个没人认识自己的地方走走",
+          "description": "",
+          "dimensionDelta": {
+            "exploration": 3,
+            "empathy": 1
+          },
+          "personalityDelta": {
+            "dingzhen": 2,
+            "huzi": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "反而开一局游戏或连麦，把情绪放出去",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "abstractness": 1
+          },
+          "personalityDelta": {
+            "wawa": 3,
+            "diangun": 2
+          }
+        }
+      ],
+      "ui": {
+        "layout": "stacked",
+        "showOptionIcon": true
+      }
+    },
+    {
+      "id": "Q20",
+      "type": "single_choice",
+      "scene": "大学四年",
+      "title": "你想象中的理想大学四年，更像？",
+      "subtitle": "最后一题，选择你的大学人格主线。",
+      "options": [
+        {
+          "key": "A",
+          "text": "一路冲奖、竞赛、实习，毕业时履历很硬",
+          "description": "",
+          "dimensionDelta": {
+            "leadership": 3,
+            "order": 2,
+            "resilience": 2
+          },
+          "personalityDelta": {
+            "laoda": 3,
+            "jiangjun": 2
+          }
+        },
+        {
+          "key": "B",
+          "text": "学会一门真正的技术，成为别人绕不开的人",
+          "description": "",
+          "dimensionDelta": {
+            "technical": 3,
+            "order": 1,
+            "resilience": 1
+          },
+          "personalityDelta": {
+            "jiangping": 3,
+            "uluru": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "拍作品、做音乐、上台、被更多人看见",
+          "description": "",
+          "dimensionDelta": {
+            "expression": 3,
+            "abstractness": 2
+          },
+          "personalityDelta": {
+            "jiahao": 3,
+            "klee": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "认识很多有趣的人，留下很多抽象故事",
+          "description": "",
+          "dimensionDelta": {
+            "abstractness": 3,
+            "empathy": 1,
+            "expression": 1
+          },
+          "personalityDelta": {
+            "sakugawa": 3,
+            "penguin": 2,
+            "xianbei": 1
+          }
+        }
+      ],
+      "ui": {
+        "layout": "card_grid",
+        "showOptionIcon": true
+      }
+    }
+  ],
+  "scoring": {
+    "version": "1.0.0",
+    "dimensionIds": [
+      "leadership",
+      "expression",
+      "exploration",
+      "technical",
+      "empathy",
+      "abstractness",
+      "order",
+      "resilience",
+      "execution",
+      "creativity"
+    ],
+    "personalityIds": [
+      "uluru",
+      "liangzi",
+      "jiangping",
+      "dingzhen",
+      "jiahao",
+      "laoda",
+      "nailong",
+      "xianbei",
+      "maodie",
+      "wawa",
+      "diangun",
+      "huzi",
+      "yujie",
+      "lili",
+      "penguin",
+      "sakugawa",
+      "klee",
+      "jiangjun"
+    ],
+    "initialScore": {
+      "dimensions": {
+        "leadership": 0,
+        "expression": 0,
+        "exploration": 0,
+        "technical": 0,
+        "empathy": 0,
+        "abstractness": 0,
+        "order": 0,
+        "resilience": 0,
+        "execution": 0,
+        "creativity": 0
+      },
+      "personalities": {
+        "uluru": 0,
+        "liangzi": 0,
+        "jiangping": 0,
+        "dingzhen": 0,
+        "jiahao": 0,
+        "laoda": 0,
+        "nailong": 0,
+        "xianbei": 0,
+        "maodie": 0,
+        "wawa": 0,
+        "diangun": 0,
+        "huzi": 0,
+        "yujie": 0,
+        "lili": 0,
+        "penguin": 0,
+        "sakugawa": 0,
+        "klee": 0,
+        "jiangjun": 0
+      }
+    },
+    "algorithm": {
+      "primary": "personality_score_highest",
+      "secondary": "dimension_vector_similarity",
+      "tieBreaker": [
+        "若人格分数最高者与第二名差距小于3分，结果页显示主类型 + 相似类型",
+        "最近5题权重可乘以1.1，用于增强最终状态判断",
+        "若 abstractness 分数位于前15%，优先显示抽象相关彩蛋文案",
+        "若用户选择的专业方向题与人格结果冲突，保留人格结果，同时在专业推荐中标注‘反差兴趣’"
+      ],
+      "normalization": "将每个维度分数线性归一化到 0-10，用于雷达图。",
+      "resultComposition": {
+        "mainType": "最高 personalityScore",
+        "secondaryTypes": "personalityScore 排名第2-4",
+        "radar": "dimensionScore 归一化后映射至雷达图",
+        "category": "mainType.categoryId"
+      }
+    },
+    "thresholds": {
+      "clearMatchGap": 3,
+      "showSimilarTypesCount": 3,
+      "highDimensionPercentile": 0.85
+    }
+  },
+  "resultTemplate": {
+    "fields": [
+      "code",
+      "displayName",
+      "typeName",
+      "categoryId",
+      "slogan",
+      "summary",
+      "tags",
+      "strengths",
+      "growthAdvice",
+      "universityLife",
+      "majorDirections",
+      "radar",
+      "assets"
+    ],
+    "sharePoster": {
+      "size": "1080x1920",
+      "backgroundStyle": "dark_neon_card",
+      "requiredElements": [
+        "ABTI Logo",
+        "人物立绘",
+        "结果名称",
+        "一句话判词",
+        "二维码占位",
+        "推荐专业Top3"
+      ]
+    }
+  },
+  "ui": {
+    "routes": [
+      {
+        "path": "/",
+        "name": "首页",
+        "component": "HomePage"
+      },
+      {
+        "path": "/test",
+        "name": "开始测试",
+        "component": "TestPage"
+      },
+      {
+        "path": "/personalities",
+        "name": "人格图鉴",
+        "component": "PersonalityLibraryPage"
+      },
+      {
+        "path": "/result/:resultId",
+        "name": "我的报告",
+        "component": "ResultPage"
+      },
+      {
+        "path": "/majors",
+        "name": "专业推荐",
+        "component": "MajorRecommendationPage"
+      }
+    ],
+    "pages": {
+      "home": {
+        "heroTitle": "测测你的大学人格",
+        "heroSubtitle": "这不是 MBTI，这是抽象版的你。",
+        "primaryCta": "开始测试",
+        "secondaryCta": "查看人格图鉴",
+        "featureBullets": [
+          "18种抽象人格",
+          "专业方向分析",
+          "高考志愿参考"
+        ],
+        "sections": [
+          "hero",
+          "personalityPreview",
+          "reportPreview",
+          "mobileDownload"
+        ]
+      },
+      "test": {
+        "questionCount": 20,
+        "progressStyle": "neon_segment_bar",
+        "answerLayout": "responsive_card_grid",
+        "showLiveTendency": true,
+        "showAssistant": true,
+        "primaryButton": "下一题",
+        "secondaryButton": "上一题"
+      },
+      "library": {
+        "title": "18种抽象人格图鉴",
+        "filters": [
+          "全部",
+          "战略指挥",
+          "社交表达",
+          "技术探索",
+          "生活治愈",
+          "现实观察",
+          "抽象先锋"
+        ],
+        "cardFields": [
+          "code",
+          "displayName",
+          "typeName",
+          "tags",
+          "categoryId",
+          "rarity"
+        ],
+        "showWeeklyHot": true,
+        "showUnlockProgress": true
+      },
+      "result": {
+        "sections": [
+          "hero",
+          "slogan",
+          "radar",
+          "personalitySummary",
+          "strengths",
+          "growthAdvice",
+          "majorDirections",
+          "similarTypes",
+          "sharePoster"
+        ],
+        "primaryCta": "生成完整报告",
+        "secondaryCta": "分享结果"
+      }
+    }
+  },
+  "sourceReferences": [
+    {
+      "id": "src_uluru",
+      "title": "Uluru operator profile",
+      "url": "https://delta-force.fandom.com/wiki/Uluru",
+      "usage": "乌鲁鲁工程/区域控制人格提炼"
+    },
+    {
+      "id": "src_kobe_nba",
+      "title": "NBA Kobe Bryant tribute",
+      "url": "https://www.nba.com/kobe-bryant-tribute",
+      "usage": "老大胜负执念型人格提炼"
+    },
+    {
+      "id": "src_jiangping_ap",
+      "title": "AP report on Jiang Ping math contest controversy",
+      "url": "https://apnews.com/article/8e09a3c0271b2cc1c327c9cb52eec9bd",
+      "usage": "江平/姜萍事件的谨慎人格化处理"
+    },
+    {
+      "id": "src_nailoong",
+      "title": "Nailoong official IP page",
+      "url": "https://www.nailoong.com/en-us/ipStar/Nailong/",
+      "usage": "奶蛙治愈、乐观、正能量人格提炼"
+    },
+    {
+      "id": "src_dingzhen",
+      "title": "Sixth Tone Ding Zhen article",
+      "url": "https://www.sixthtone.com/news/1008720",
+      "usage": "丁真自然纯真人格提炼"
+    },
+    {
+      "id": "src_kim_britannica",
+      "title": "Britannica Kim Jong-Un biography",
+      "url": "https://www.britannica.com/biography/Kim-Jong-Eun",
+      "usage": "将军宏大指令型人格的政治风险标注"
+    },
+    {
+      "id": "src_otto",
+      "title": "Leaguepedia OTTO profile",
+      "url": "https://lol.fandom.com/wiki/OTTO_%28Hou_Guo-Yu%29",
+      "usage": "电棍电竞/嘴炮人格提炼"
+    },
+    {
+      "id": "src_huzi",
+      "title": "户晨风资料",
+      "url": "https://zh.wikipedia.org/wiki/%E6%88%B7%E6%99%A8%E9%A3%8E",
+      "usage": "户子现实拷问型人格提炼"
+    },
+    {
+      "id": "src_yujie",
+      "title": "人民日报/央视新闻东北雨姐事件",
+      "url": "https://www.peopleapp.com/column/30046936619-500005828050",
+      "usage": "雨姐风控与烟火组织型转译"
+    },
+    {
+      "id": "src_jiahao",
+      "title": "嘉豪梗百科",
+      "url": "https://gengbaike.heyfe.org/memes/text/jia-hao",
+      "usage": "嘉豪尴尬舞台型人格提炼"
+    },
+    {
+      "id": "src_xianbei",
+      "title": "野兽先辈梗百科",
+      "url": "https://gengbaike.heyfe.org/memes/text/ye-shou-xian-bei",
+      "usage": "先辈内容风险和SFW化策略"
+    },
+    {
+      "id": "src_maodie",
+      "title": "圆头猫爹资料",
+      "url": "https://zh.wikipedia.org/wiki/%E5%9C%86%E5%A4%B4%E7%8C%AB%E7%88%B9",
+      "usage": "耄耋暴躁猫皇型人格提炼"
+    },
+    {
+      "id": "src_klee",
+      "title": "Klee character profile",
+      "url": "https://genshin-impact.fandom.com/wiki/Klee/Profile",
+      "usage": "可莉爆破童心型人格提炼"
+    },
+    {
+      "id": "src_sakugawa",
+      "title": "Sun Xiaochuan profile",
+      "url": "https://en.wikipedia.org/wiki/Sun_Xiaochuan",
+      "usage": "咲川抽象背锅型人格提炼"
+    }
+  ],
+  "developerNotes": {
+    "frontendPrimaryKeys": {
+      "personality": "id",
+      "question": "id",
+      "category": "id",
+      "dimension": "id"
+    },
+    "recommendedStorage": {
+      "answers": "Array<{ questionId: string, optionKey: string }>",
+      "dimensionScores": "Record<dimensionId, number>",
+      "personalityScores": "Record<personalityId, number>",
+      "result": "{ mainTypeId: string, secondaryTypeIds: string[], radar: Record<string, number> }"
+    },
+    "assetPathConvention": "/assets/characters/{personalityId}/{transparent|card-cover|result-hero}.png",
+    "i18n": "当前为 zh-CN，可后续扩展 locale 字段。"
+  }
+}
