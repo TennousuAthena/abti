@@ -4,6 +4,8 @@ export const storageKeys = {
   session: 'abti:v1:session',
   lastResult: 'abti:v1:last-result',
   resultHistory: 'abti:v1:result-history',
+  soundEnabled: 'abti:v1:sound-enabled',
+  soundPromptSeen: 'abti:v1:sound-prompt-seen',
 } as const;
 
 function canUseStorage() {
@@ -58,4 +60,32 @@ export function writeResult(result: ScoreResult) {
   writeJson(storageKeys.lastResult, result);
   const history = readJson<ScoreResult[]>(storageKeys.resultHistory) ?? [];
   writeJson(storageKeys.resultHistory, [result, ...history.filter((item) => item.id !== result.id)].slice(0, 10));
+}
+
+export function readSoundEnabled() {
+  if (!canUseStorage()) {
+    return false;
+  }
+  return window.localStorage.getItem(storageKeys.soundEnabled) === 'true';
+}
+
+export function writeSoundEnabled(enabled: boolean) {
+  if (!canUseStorage()) {
+    return;
+  }
+  window.localStorage.setItem(storageKeys.soundEnabled, enabled ? 'true' : 'false');
+}
+
+export function readSoundPromptSeen() {
+  if (!canUseStorage()) {
+    return false;
+  }
+  return window.localStorage.getItem(storageKeys.soundPromptSeen) === 'true';
+}
+
+export function writeSoundPromptSeen(seen: boolean) {
+  if (!canUseStorage()) {
+    return;
+  }
+  window.localStorage.setItem(storageKeys.soundPromptSeen, seen ? 'true' : 'false');
 }

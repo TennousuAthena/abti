@@ -1,5 +1,5 @@
 import { useNavigate } from '@solidjs/router';
-import { For, Show, createEffect, createMemo, createSignal } from 'solid-js';
+import { For, Show, createEffect, createMemo, createSignal, onCleanup } from 'solid-js';
 import { Button } from '../components/ui/Button';
 import { ErrorState, LoadingState } from '../components/ui/LoadingState';
 import { useAbtiConfig } from '../features/abti-config/ConfigProvider';
@@ -18,6 +18,7 @@ export function TestPage() {
   let root!: HTMLElement;
   let progressBar!: HTMLSpanElement;
   let previousQuestionIndex = 0;
+  let autoAdvanceTimer: number | undefined;
   const { config, loading, error, refetch } = useAbtiConfig();
   const navigate = useNavigate();
   const [session, setSession] = createSignal<AbtiSessionState>();
@@ -40,41 +41,34 @@ export function TestPage() {
     return Math.round(((currentIndex() + 1) / total) * 100);
   });
 
+  const clearAutoAdvance = () => {
+    if (autoAdvanceTimer) {
+      window.clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = undefined;
+    }
+  };
+
+  onCleanup(clearAutoAdvance);
+
   const updateSession = (updater: (current: AbtiSessionState) => AbtiSessionState) => {
     const current = session();
     if (!current) {
-      return;
+      return undefined;
     }
     const next = updater(current);
     setSession(next);
     writeSession(next);
+    return next;
   };
 
-  const selectOption = (optionKey: OptionKey) => {
-    const question = currentQuestion();
-    if (!question) {
-      return;
-    }
-    updateSession((current) =>
-      withUpdatedSession(current, {
-        answers: upsertAnswer(current.answers, { questionId: question.id, optionKey }),
-      }),
-    );
-    queueMicrotask(() => pulseElement(root?.querySelector<HTMLElement>('.answer-card.selected') ?? undefined));
+  const hasCurrentAnswer = (state: AbtiSessionState) => {
+    const question = config()?.questions[state.currentQuestionIndex];
+    return Boolean(question && state.answers.some((answer) => answer.questionId === question.id));
   };
 
-  const goPrevious = () => {
-    updateSession((current) =>
-      withUpdatedSession(current, {
-        currentQuestionIndex: Math.max(0, current.currentQuestionIndex - 1),
-      }),
-    );
-  };
-
-  const goNext = () => {
+  const completeOrAdvance = (current: AbtiSessionState) => {
     const abti = config();
-    const current = session();
-    if (!abti || !current || !selectedKey()) {
+    if (!abti || !hasCurrentAnswer(current)) {
       return;
     }
 
@@ -89,14 +83,50 @@ export function TestPage() {
       return;
     }
 
-    updateSession((value) =>
-      withUpdatedSession(value, {
-        currentQuestionIndex: Math.min(abti.questions.length - 1, value.currentQuestionIndex + 1),
+    updateSession(() =>
+      withUpdatedSession(current, {
+        currentQuestionIndex: Math.min(abti.questions.length - 1, current.currentQuestionIndex + 1),
       }),
     );
   };
 
+  const selectOption = (optionKey: OptionKey) => {
+    const question = currentQuestion();
+    if (!question) {
+      return;
+    }
+    clearAutoAdvance();
+    const nextSession = updateSession((current) =>
+      withUpdatedSession(current, {
+        answers: upsertAnswer(current.answers, { questionId: question.id, optionKey }),
+      }),
+    );
+    queueMicrotask(() => pulseElement(root?.querySelector<HTMLElement>('.answer-card.selected') ?? undefined));
+    if (nextSession) {
+      autoAdvanceTimer = window.setTimeout(() => completeOrAdvance(nextSession), 260);
+    }
+  };
+
+  const goPrevious = () => {
+    clearAutoAdvance();
+    updateSession((current) =>
+      withUpdatedSession(current, {
+        currentQuestionIndex: Math.max(0, current.currentQuestionIndex - 1),
+      }),
+    );
+  };
+
+  const goNext = () => {
+    const current = session();
+    if (!current) {
+      return;
+    }
+    clearAutoAdvance();
+    completeOrAdvance(current);
+  };
+
   const restart = () => {
+    clearAutoAdvance();
     const next = createNewSession();
     setSession(next);
     writeSession(next);
@@ -134,14 +164,20 @@ export function TestPage() {
           {(question) => (
             <section ref={root} class="test-page motion-root">
               <div class="test-progress">
-                <div>
+                <div class="progress-labels">
                   <span class="eyebrow">{question().scene}</span>
                   <strong>
-                    {currentIndex() + 1}/{config()!.questions.length}
+                    第 {currentIndex() + 1} / {config()!.questions.length} 题
                   </strong>
+                  <em>{progress()}%</em>
                 </div>
                 <div class="progress-track">
                   <span ref={progressBar} style={{ width: `${progress()}%` }} />
+                  <div class="progress-nodes" aria-hidden="true">
+                    <For each={config()!.questions}>
+                      {(_, index) => <i classList={{ active: index() <= currentIndex() }} />}
+                    </For>
+                  </div>
                 </div>
               </div>
 

@@ -9,6 +9,13 @@ describe('abtiConfigSchema', () => {
     expect(parsed.personalities).toHaveLength(18);
     expect(parsed.questions).toHaveLength(20);
     expect(parsed.personalities.some((personality) => personality.id === 'sakugawa')).toBe(true);
+    expect(parsed.personalities.find((personality) => personality.id === 'liangzi')?.code).toBe('ABTI-Liangzi');
+    expect(parsed.personalities.every((personality) => personality.assets?.sound?.startsWith('/assets/sound/'))).toBe(
+      true,
+    );
+    expect(parsed.personalities.find((personality) => personality.id === 'jiangping')?.assets?.sound).toBe(
+      '/assets/sound/姜萍.mp3',
+    );
   });
 
   it('rejects questions without four options', () => {

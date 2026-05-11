@@ -7,6 +7,8 @@ import { PersonalityCard } from '../features/library/PersonalityCard';
 import { PersonalityAnalysisPanel } from '../features/result/PersonalityAnalysisPanel';
 import { RadarChart } from '../features/result/RadarChart';
 import { SharePoster } from '../features/result/SharePoster';
+import { AudioReactiveCharacter } from '../features/sound/AudioReactiveCharacter';
+import { PersonalityThemeAudio } from '../features/sound/PersonalityThemeAudio';
 import { readLastResult } from '../utils/storage';
 import { getCharacterAsset } from '../utils/assets';
 import type { Personality } from '../types/abti';
@@ -35,7 +37,7 @@ export function ResultPage() {
         '.result-copy .eyebrow, .result-copy h1, .result-copy h2, .result-copy .tag-row span, .result-copy blockquote',
         element,
       );
-      const resultArt = element.querySelector<HTMLElement>('.result-art img');
+      const resultArt = element.querySelector<HTMLElement>('.result-art .audio-reactive-character');
       const radarShapes = gsap.utils.toArray<SVGElement>('.radar-fill, .radar-line', element);
 
       gsap.from(heroItems, {
@@ -104,6 +106,7 @@ export function ResultPage() {
           {(personality) => {
             return (
               <div ref={root} class="result-page motion-root">
+                <PersonalityThemeAudio personality={personality()} />
                 <section class="result-hero">
                   <div class="result-copy">
                     <span class="eyebrow">{personality().code}</span>
@@ -115,7 +118,7 @@ export function ResultPage() {
                     <blockquote>{personality().slogan}</blockquote>
                   </div>
                   <div class="result-art">
-                    <img src={getCharacterAsset(personality())} alt={personality().displayName} />
+                    <AudioReactiveCharacter src={getCharacterAsset(personality())} alt={personality().displayName} />
                   </div>
                 </section>
 
@@ -150,7 +153,7 @@ export function ResultPage() {
                   </div>
                 </section>
 
-                <SharePoster personality={personality()} result={result()!} />
+                <SharePoster personality={personality()} result={result()!} dimensions={config()!.dimensions} />
 
                 <div class="result-actions">
                   <A href="/test" class="btn btn-primary">

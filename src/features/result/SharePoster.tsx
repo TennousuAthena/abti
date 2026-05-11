@@ -1,16 +1,50 @@
-import { createSignal, onMount } from 'solid-js';
+import { For, createMemo, createSignal, onMount } from 'solid-js';
 import { Download, Link, QrCode, Share2, Sparkles } from 'lucide-solid';
-import type { Personality, ScoreResult } from '../../types/abti';
+import type { Dimension, Personality, ScoreResult } from '../../types/abti';
 import { getCharacterAsset } from '../../utils/assets';
 import { pulseElement } from '../../utils/motion';
 
-export function SharePoster(props: { personality: Personality; result: ScoreResult }) {
+const radarCenter = 60;
+const radarRadius = 42;
+
+function pointFor(index: number, total: number, value: number) {
+  const angle = -Math.PI / 2 + (Math.PI * 2 * index) / total;
+  const distance = radarRadius * value;
+  return {
+    x: radarCenter + Math.cos(angle) * distance,
+    y: radarCenter + Math.sin(angle) * distance,
+  };
+}
+
+function polygonPoints(values: number[]) {
+  return values
+    .map((value, index) => {
+      const point = pointFor(index, values.length, value);
+      return `${point.x.toFixed(1)},${point.y.toFixed(1)}`;
+    })
+    .join(' ');
+}
+
+export function SharePoster(props: { personality: Personality; result: ScoreResult; dimensions: Dimension[] }) {
   let cardNode!: HTMLDivElement;
   let copyButton!: HTMLButtonElement;
   const [qrCodeUrl, setQrCodeUrl] = createSignal('');
-  const shareUrl = () => (typeof window === 'undefined' ? '' : window.location.href);
+  const shareUrl = () =>
+    typeof window === 'undefined' ? `/p/${props.personality.id}` : `${window.location.origin}/p/${props.personality.id}`;
   const reportText = () =>
-    `我的 ABTI 是 ${props.personality.code} ${props.personality.displayName}：${props.personality.typeName}。${props.personality.slogan}`;
+    `我的抽象人格鉴定为 ${props.personality.code} ${props.personality.displayName}：${props.personality.typeName}。${props.personality.slogan}`;
+  const radarDimensions = createMemo(() =>
+    props.dimensions
+      .filter((dimension) => props.personality.dimensionProfile[dimension.id] !== undefined)
+      .slice(0, 6),
+  );
+  const radarValues = createMemo(() =>
+    radarDimensions().map((dimension) => {
+      const raw = props.personality.dimensionProfile[dimension.id] ?? 3.6;
+      return Math.max(3.6, Math.min(10, raw)) / 10;
+    }),
+  );
+  const shortPath = () => `/p/${props.personality.id}`;
 
   onMount(async () => {
     const QRCode = await import('qrcode');
@@ -70,6 +104,7 @@ export function SharePoster(props: { personality: Personality; result: ScoreResu
       <div ref={cardNode} class="poster-preview">
         <div class="poster-copy">
           <span>ABTI 人格介绍卡</span>
+          <p class="poster-verdict">我的抽象人格鉴定为</p>
           <h2>{props.personality.displayName}</h2>
           <h3>{props.personality.typeName}</h3>
           <p>{props.personality.slogan}</p>
@@ -79,9 +114,45 @@ export function SharePoster(props: { personality: Personality; result: ScoreResu
             ))}
           </div>
         </div>
+        <div class="poster-radar-card" aria-label="人格雷达图">
+          <svg class="poster-radar" viewBox="0 0 120 120" role="img" aria-label={`${props.personality.displayName}能力雷达`}>
+            <For each={[0.34, 0.67, 1]}>
+              {(level) => <polygon class="poster-radar-grid" points={polygonPoints(radarValues().map(() => level))} />}
+            </For>
+            <For each={radarValues()}>
+              {(_, index) => {
+                const point = () => pointFor(index(), radarValues().length, 1);
+                return (
+                  <line
+                    class="poster-radar-axis"
+                    x1={radarCenter}
+                    y1={radarCenter}
+                    x2={point().x}
+                    y2={point().y}
+                  />
+                );
+              }}
+            </For>
+            <polygon class="poster-radar-fill" points={polygonPoints(radarValues())} />
+            <polyline class="poster-radar-line" points={`${polygonPoints(radarValues())} ${polygonPoints(radarValues()).split(' ')[0]}`} />
+            <For each={radarDimensions()}>
+              {(dimension, index) => {
+                const point = () => pointFor(index(), radarDimensions().length, 1.18);
+                return (
+                  <text x={point().x} y={point().y} text-anchor="middle" dominant-baseline="middle">
+                    {dimension.short}
+                  </text>
+                );
+              }}
+            </For>
+          </svg>
+        </div>
         <img class="poster-character" src={getCharacterAsset(props.personality)} alt={props.personality.displayName} />
         <div class="poster-footer">
-          <strong>{props.personality.code}</strong>
+          <div>
+            <strong>{props.personality.code}</strong>
+            <span>{shortPath()}</span>
+          </div>
           {qrCodeUrl() && <img src={qrCodeUrl()} alt="分享二维码" />}
         </div>
       </div>

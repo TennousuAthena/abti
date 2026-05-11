@@ -21,7 +21,7 @@ export const categorySchema = z.object({
 
 export const personalitySchema = z.object({
   id: z.string().min(1),
-  code: z.string().min(1),
+  code: z.string().regex(/^ABTI-[A-Za-z][A-Za-z0-9]*$/),
   displayName: z.string().min(1),
   sourceFile: z.string().min(1),
   typeName: z.string().min(1),

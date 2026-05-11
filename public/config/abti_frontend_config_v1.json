@@ -205,7 +205,7 @@
   "personalities": [
     {
       "id": "uluru",
-      "code": "ABTI-01",
+      "code": "ABTI-Uluru",
       "displayName": "乌鲁鲁",
       "sourceFile": "乌鲁鲁.svg",
       "typeName": "封锁工程型",
@@ -288,12 +288,13 @@
         "svg": "/assets/characters/乌鲁鲁.svg",
         "transparentPng": "/assets/characters/uluru/transparent.png",
         "cardCover": "/assets/characters/uluru/card-cover.png",
-        "resultHero": "/assets/characters/uluru/result-hero.png"
+        "resultHero": "/assets/characters/uluru/result-hero.png",
+        "sound": "/assets/sound/乌鲁鲁.mp3"
       }
     },
     {
       "id": "liangzi",
-      "code": "ABTI-02",
+      "code": "ABTI-Liangzi",
       "displayName": "良子",
       "sourceFile": "良子.svg",
       "typeName": "胃袋承压型",
@@ -373,12 +374,13 @@
         "svg": "/assets/characters/良子.svg",
         "transparentPng": "/assets/characters/liangzi/transparent.png",
         "cardCover": "/assets/characters/liangzi/card-cover.png",
-        "resultHero": "/assets/characters/liangzi/result-hero.png"
+        "resultHero": "/assets/characters/liangzi/result-hero.png",
+        "sound": "/assets/sound/良子.mp3"
       }
     },
     {
       "id": "jiangping",
-      "code": "ABTI-03",
+      "code": "ABTI-Jiangping",
       "displayName": "江平",
       "sourceFile": "江平.svg",
       "typeName": "数学幻想型",
@@ -460,12 +462,13 @@
         "svg": "/assets/characters/江平.svg",
         "transparentPng": "/assets/characters/jiangping/transparent.png",
         "cardCover": "/assets/characters/jiangping/card-cover.png",
-        "resultHero": "/assets/characters/jiangping/result-hero.png"
+        "resultHero": "/assets/characters/jiangping/result-hero.png",
+        "sound": "/assets/sound/姜萍.mp3"
       }
     },
     {
       "id": "dingzhen",
-      "code": "ABTI-04",
+      "code": "ABTI-Dingzhen",
       "displayName": "丁真",
       "sourceFile": "丁真.svg",
       "typeName": "自然纯真型",
@@ -548,12 +551,13 @@
         "svg": "/assets/characters/丁真.svg",
         "transparentPng": "/assets/characters/dingzhen/transparent.png",
         "cardCover": "/assets/characters/dingzhen/card-cover.png",
-        "resultHero": "/assets/characters/dingzhen/result-hero.png"
+        "resultHero": "/assets/characters/dingzhen/result-hero.png",
+        "sound": "/assets/sound/丁真.mp3"
       }
     },
     {
       "id": "jiahao",
-      "code": "ABTI-05",
+      "code": "ABTI-Jiahao",
       "displayName": "嘉豪",
       "sourceFile": "嘉豪.svg",
       "typeName": "尴尬舞台型",
@@ -635,12 +639,13 @@
         "svg": "/assets/characters/嘉豪.svg",
         "transparentPng": "/assets/characters/jiahao/transparent.png",
         "cardCover": "/assets/characters/jiahao/card-cover.png",
-        "resultHero": "/assets/characters/jiahao/result-hero.png"
+        "resultHero": "/assets/characters/jiahao/result-hero.png",
+        "sound": "/assets/sound/嘉豪.mp3"
       }
     },
     {
       "id": "laoda",
-      "code": "ABTI-06",
+      "code": "ABTI-Laoda",
       "displayName": "老大",
       "sourceFile": "老大.svg",
       "typeName": "胜负执念型",
@@ -722,12 +727,13 @@
         "svg": "/assets/characters/老大.svg",
         "transparentPng": "/assets/characters/laoda/transparent.png",
         "cardCover": "/assets/characters/laoda/card-cover.png",
-        "resultHero": "/assets/characters/laoda/result-hero.png"
+        "resultHero": "/assets/characters/laoda/result-hero.png",
+        "sound": "/assets/sound/老大.mp3"
       }
     },
     {
       "id": "nailong",
-      "code": "ABTI-07",
+      "code": "ABTI-Naiwa",
       "displayName": "奶蛙",
       "sourceFile": "奶蛙.svg",
       "typeName": "呆萌治愈型",
@@ -809,12 +815,13 @@
         "svg": "/assets/characters/奶蛙.svg",
         "transparentPng": "/assets/characters/nailong/transparent.png",
         "cardCover": "/assets/characters/nailong/card-cover.png",
-        "resultHero": "/assets/characters/nailong/result-hero.png"
+        "resultHero": "/assets/characters/nailong/result-hero.png",
+        "sound": "/assets/sound/奶蛙.mp3"
       }
     },
     {
       "id": "xianbei",
-      "code": "ABTI-08",
+      "code": "ABTI-Xianbei",
       "displayName": "先辈",
       "sourceFile": "先辈.svg",
       "typeName": "禁区抽象型",
@@ -897,12 +904,13 @@
         "svg": "/assets/characters/先辈.svg",
         "transparentPng": "/assets/characters/xianbei/transparent.png",
         "cardCover": "/assets/characters/xianbei/card-cover.png",
-        "resultHero": "/assets/characters/xianbei/result-hero.png"
+        "resultHero": "/assets/characters/xianbei/result-hero.png",
+        "sound": "/assets/sound/先辈.mp3"
       }
     },
     {
       "id": "maodie",
-      "code": "ABTI-09",
+      "code": "ABTI-Maodie",
       "displayName": "耄耋",
       "sourceFile": "耄耋.svg",
       "typeName": "暴躁猫皇型",
@@ -984,12 +992,13 @@
         "svg": "/assets/characters/耄耋.svg",
         "transparentPng": "/assets/characters/maodie/transparent.png",
         "cardCover": "/assets/characters/maodie/card-cover.png",
-        "resultHero": "/assets/characters/maodie/result-hero.png"
+        "resultHero": "/assets/characters/maodie/result-hero.png",
+        "sound": "/assets/sound/耄耋.mp3"
       }
     },
     {
       "id": "wawa",
-      "code": "ABTI-10",
+      "code": "ABTI-Wawa",
       "displayName": "瓦瓦",
       "sourceFile": "瓦瓦.svg",
       "typeName": "打瓦活跃型",
@@ -1070,12 +1079,13 @@
         "svg": "/assets/characters/瓦瓦.svg",
         "transparentPng": "/assets/characters/wawa/transparent.png",
         "cardCover": "/assets/characters/wawa/card-cover.png",
-        "resultHero": "/assets/characters/wawa/result-hero.png"
+        "resultHero": "/assets/characters/wawa/result-hero.png",
+        "sound": "/assets/sound/瓦瓦.mp3"
       }
     },
     {
       "id": "diangun",
-      "code": "ABTI-11",
+      "code": "ABTI-Diangun",
       "displayName": "电棍",
       "sourceFile": "电棍.svg",
       "typeName": "电流嘴炮型",
@@ -1157,12 +1167,13 @@
         "svg": "/assets/characters/电棍.svg",
         "transparentPng": "/assets/characters/diangun/transparent.png",
         "cardCover": "/assets/characters/diangun/card-cover.png",
-        "resultHero": "/assets/characters/diangun/result-hero.png"
+        "resultHero": "/assets/characters/diangun/result-hero.png",
+        "sound": "/assets/sound/电棍.mp3"
       }
     },
     {
       "id": "huzi",
-      "code": "ABTI-12",
+      "code": "ABTI-HuChenfeng",
       "displayName": "户子",
       "sourceFile": "户子.svg",
       "typeName": "现实拷问型",
@@ -1243,12 +1254,13 @@
         "svg": "/assets/characters/户子.svg",
         "transparentPng": "/assets/characters/huzi/transparent.png",
         "cardCover": "/assets/characters/huzi/card-cover.png",
-        "resultHero": "/assets/characters/huzi/result-hero.png"
+        "resultHero": "/assets/characters/huzi/result-hero.png",
+        "sound": "/assets/sound/户子.mp3"
       }
     },
     {
       "id": "yujie",
-      "code": "ABTI-13",
+      "code": "ABTI-Yujie",
       "displayName": "雨姐",
       "sourceFile": "雨姐.svg",
       "typeName": "烟火组织型",
@@ -1329,12 +1341,13 @@
         "svg": "/assets/characters/雨姐.svg",
         "transparentPng": "/assets/characters/yujie/transparent.png",
         "cardCover": "/assets/characters/yujie/card-cover.png",
-        "resultHero": "/assets/characters/yujie/result-hero.png"
+        "resultHero": "/assets/characters/yujie/result-hero.png",
+        "sound": "/assets/sound/雨姐.mp3"
       }
     },
     {
       "id": "lili",
-      "code": "ABTI-14",
+      "code": "ABTI-Lili",
       "displayName": "丽丽",
       "sourceFile": "丽丽.svg",
       "typeName": "拷打输出型",
@@ -1412,12 +1425,13 @@
         "svg": "/assets/characters/丽丽.svg",
         "transparentPng": "/assets/characters/lili/transparent.png",
         "cardCover": "/assets/characters/lili/card-cover.png",
-        "resultHero": "/assets/characters/lili/result-hero.png"
+        "resultHero": "/assets/characters/lili/result-hero.png",
+        "sound": "/assets/sound/丽丽.mp3"
       }
     },
     {
       "id": "penguin",
-      "code": "ABTI-15",
+      "code": "ABTI-Penguin",
       "displayName": "企鹅",
       "sourceFile": "企鹅.svg",
       "typeName": "咕嘎合群型",
@@ -1498,12 +1512,13 @@
         "svg": "/assets/characters/企鹅.svg",
         "transparentPng": "/assets/characters/penguin/transparent.png",
         "cardCover": "/assets/characters/penguin/card-cover.png",
-        "resultHero": "/assets/characters/penguin/result-hero.png"
+        "resultHero": "/assets/characters/penguin/result-hero.png",
+        "sound": "/assets/sound/企鹅.mp3"
       }
     },
     {
       "id": "sakugawa",
-      "code": "ABTI-16",
+      "code": "ABTI-Sakugawa",
       "displayName": "咲川",
       "sourceFile": "咲川.svg",
       "typeName": "抽象背锅型",
@@ -1584,12 +1599,13 @@
         "svg": "/assets/characters/咲川.svg",
         "transparentPng": "/assets/characters/sakugawa/transparent.png",
         "cardCover": "/assets/characters/sakugawa/card-cover.png",
-        "resultHero": "/assets/characters/sakugawa/result-hero.png"
+        "resultHero": "/assets/characters/sakugawa/result-hero.png",
+        "sound": "/assets/sound/咲川.mp3"
       }
     },
     {
       "id": "klee",
-      "code": "ABTI-17",
+      "code": "ABTI-Klee",
       "displayName": "可莉",
       "sourceFile": "可莉.svg",
       "typeName": "爆破童心型",
@@ -1670,12 +1686,13 @@
         "svg": "/assets/characters/可莉.svg",
         "transparentPng": "/assets/characters/klee/transparent.png",
         "cardCover": "/assets/characters/klee/card-cover.png",
-        "resultHero": "/assets/characters/klee/result-hero.png"
+        "resultHero": "/assets/characters/klee/result-hero.png",
+        "sound": "/assets/sound/可莉.mp3"
       }
     },
     {
       "id": "jiangjun",
-      "code": "ABTI-18",
+      "code": "ABTI-Jiangjun",
       "displayName": "将军",
       "sourceFile": "将军.svg",
       "typeName": "宏大指令型",
@@ -1758,7 +1775,8 @@
         "svg": "/assets/characters/将军.svg",
         "transparentPng": "/assets/characters/jiangjun/transparent.png",
         "cardCover": "/assets/characters/jiangjun/card-cover.png",
-        "resultHero": "/assets/characters/jiangjun/result-hero.png"
+        "resultHero": "/assets/characters/jiangjun/result-hero.png",
+        "sound": "/assets/sound/将军.mp3"
       }
     }
   ],
@@ -3242,6 +3260,11 @@
         "path": "/personalities",
         "name": "人格图鉴",
         "component": "PersonalityLibraryPage"
+      },
+      {
+        "path": "/p/:personalityId",
+        "name": "专属人物介绍",
+        "component": "PersonalityDetailPage"
       },
       {
         "path": "/result/:resultId",

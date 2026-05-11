@@ -1,7 +1,9 @@
+import { A } from '@solidjs/router';
 import { For, Show, createMemo } from 'solid-js';
 import { ErrorState, LoadingState } from '../components/ui/LoadingState';
 import { useAbtiConfig } from '../features/abti-config/ConfigProvider';
 import { getCharacterAsset } from '../utils/assets';
+import { preloadPersonalitySound } from '../features/sound/audioEngine';
 
 export function MajorRecommendationPage() {
   const { config, loading, error, refetch } = useAbtiConfig();
@@ -27,17 +29,24 @@ export function MajorRecommendationPage() {
                     <article
                       class="major-row"
                       style={{ '--card-accent': categories().get(personality.categoryId)?.themeColor ?? '#b6ff3b' }}
+                      onMouseEnter={() => preloadPersonalitySound(personality, 'metadata')}
+                      onFocus={() => preloadPersonalitySound(personality, 'metadata')}
                     >
-                      <img src={getCharacterAsset(personality)} alt={personality.displayName} loading="lazy" />
+                      <A href={`/p/${personality.id}`} class="major-avatar-link" aria-label={`查看${personality.displayName}介绍`}>
+                        <img src={getCharacterAsset(personality)} alt={personality.displayName} loading="lazy" />
+                      </A>
                       <div>
                         <span class="personality-code">{personality.code}</span>
                         <h2>
-                          {personality.displayName} · {personality.typeName}
+                          <A href={`/p/${personality.id}`}>{personality.displayName} · {personality.typeName}</A>
                         </h2>
                         <p>{personality.summary}</p>
                         <div class="tag-row">
                           <For each={personality.majorDirections}>{(major) => <span>{major}</span>}</For>
                         </div>
+                        <A href={`/p/${personality.id}`} class="inline-link">
+                          查看专属介绍
+                        </A>
                       </div>
                     </article>
                   )}

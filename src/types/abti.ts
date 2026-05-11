@@ -36,7 +36,7 @@ export interface Personality {
   majorDirections: string[];
   dimensionProfile: Record<DimensionKey, number>;
   radar: Record<DimensionKey, number>;
-  assets?: Partial<Record<'svg' | 'transparentPng' | 'cardCover' | 'resultHero', string>>;
+  assets?: Partial<Record<'svg' | 'transparentPng' | 'cardCover' | 'resultHero' | 'sound', string>>;
 }
 
 export interface QuestionOption {

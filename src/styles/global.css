@@ -132,6 +132,108 @@ button:disabled {
   padding: 0.55rem 1rem;
 }
 
+.header-actions {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sound-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid var(--abti-border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--abti-muted);
+}
+
+.sound-toggle[aria-pressed="true"] {
+  border-color: rgba(182, 255, 59, 0.65);
+  color: var(--abti-lime);
+  box-shadow: 0 0 18px rgba(182, 255, 59, 0.14);
+}
+
+.sound-prompt {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.7rem;
+  width: min(21rem, calc(100vw - 2rem));
+  border: 1px solid rgba(182, 255, 59, 0.28);
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(182, 255, 59, 0.14), transparent 56%),
+    rgba(12, 14, 20, 0.96);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34), 0 0 26px rgba(182, 255, 59, 0.1);
+  padding: 0.9rem;
+}
+
+.sound-prompt::before {
+  position: absolute;
+  top: -0.42rem;
+  right: 4.25rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  content: "";
+  border-left: 1px solid rgba(182, 255, 59, 0.28);
+  border-top: 1px solid rgba(182, 255, 59, 0.28);
+  background: rgba(12, 14, 20, 0.96);
+  transform: rotate(45deg);
+}
+
+.sound-prompt-icon {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: rgba(182, 255, 59, 0.12);
+  color: var(--abti-lime);
+}
+
+.sound-prompt strong,
+.sound-prompt p {
+  margin: 0;
+}
+
+.sound-prompt p {
+  color: var(--abti-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin-top: 0.18rem;
+}
+
+.sound-prompt-action {
+  grid-column: 1 / -1;
+  border: 0;
+  border-radius: 999px;
+  background: var(--abti-lime);
+  color: #101300;
+  font-size: 0.88rem;
+  font-weight: 900;
+  padding: 0.58rem 0.8rem;
+}
+
+.sound-prompt-close {
+  position: absolute;
+  right: 0.45rem;
+  top: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--abti-muted);
+}
+
 main {
   width: min(100%, 1280px);
   margin: 0 auto;
@@ -280,7 +382,7 @@ main {
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: scale(1.01);
 }
 
 .btn-primary {
@@ -318,10 +420,11 @@ main {
 .hero-character-stage {
   position: relative;
   width: 100%;
-  max-width: 48rem;
-  min-height: 37rem;
+  max-width: 44rem;
+  min-height: 36rem;
   margin-left: auto;
   overflow: visible;
+  perspective: 900px;
 }
 
 .hero-character {
@@ -386,6 +489,63 @@ main {
 
 .hero-character.flipped img {
   animation: paper-flip 620ms ease;
+}
+
+.audio-reactive-character {
+  --audio-scale: 1;
+  --audio-hop: 0px;
+  --audio-tilt: 0deg;
+  --audio-glow: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+.audio-reactive-glow {
+  position: absolute;
+  inset: 12% 10%;
+  z-index: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(182, 255, 59, 0.34), transparent 58%),
+    radial-gradient(circle at 72% 34%, rgba(138, 99, 246, 0.42), transparent 48%);
+  filter: blur(24px);
+  opacity: var(--audio-glow);
+  transform: scale(calc(0.88 + var(--audio-glow) * 0.28));
+  transition:
+    opacity 90ms linear,
+    transform 90ms linear;
+}
+
+.audio-reactive-inner,
+.audio-reactive-bouncer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  transform-origin: 50% 85%;
+  will-change: transform;
+}
+
+.audio-reactive-inner {
+  transform: translateY(var(--audio-hop)) rotate(var(--audio-tilt)) scale(var(--audio-scale));
+  transition: transform 80ms linear;
+}
+
+.audio-reactive-character img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.detail-portrait .audio-reactive-character {
+  max-width: 25rem;
 }
 
 .result-art::before {
@@ -461,6 +621,7 @@ main {
   right: 0;
   top: -3.25rem;
   display: flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
@@ -475,20 +636,46 @@ main {
   color: var(--abti-text);
 }
 
+.carousel-status {
+  min-width: 3rem;
+  color: var(--abti-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
 .personality-carousel {
   display: grid;
-  grid-auto-columns: clamp(13rem, 20vw, 17rem);
-  grid-auto-flow: column;
+  grid-template-columns: repeat(var(--page-size, 6), minmax(0, 1fr));
   gap: 1rem;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  padding: 0.25rem 0 0.9rem;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
+  min-height: 16rem;
+  padding: 0.25rem 0 0.2rem;
 }
 
 .personality-carousel .personality-card {
   scroll-snap-align: start;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.carousel-dots button {
+  width: 0.58rem;
+  height: 0.58rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 0;
+}
+
+.carousel-dots button.active {
+  width: 1.55rem;
+  background: var(--abti-lime);
+  box-shadow: 0 0 14px rgba(182, 255, 59, 0.35);
 }
 
 .personality-card {
@@ -784,28 +971,87 @@ main {
 }
 
 .test-progress {
+  position: relative;
+  overflow: hidden;
   padding: 1rem;
 }
 
-.test-progress > div:first-child {
+.test-progress::before {
+  position: absolute;
+  inset: -40% 12% auto;
+  height: 4rem;
+  content: "";
+  background: radial-gradient(ellipse, rgba(182, 255, 59, 0.16), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.progress-labels {
+  position: relative;
+  z-index: 1;
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 0.8rem;
 }
 
-.progress-track {
-  height: 0.6rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+.progress-labels em {
+  color: var(--abti-lime);
+  font-style: normal;
+  font-weight: 900;
 }
 
-.progress-track span {
+.progress-track {
+  position: relative;
+  height: 0.86rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
+    rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 22px rgba(138, 99, 246, 0.12);
+}
+
+.progress-track > span {
+  position: relative;
+  z-index: 1;
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--abti-lime), var(--abti-purple));
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--abti-lime), var(--abti-cyan), var(--abti-purple));
+  box-shadow: 0 0 18px rgba(182, 255, 59, 0.34);
+}
+
+.progress-track > span::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.48) 45%, transparent 70%);
+  animation: progress-shimmer 1.45s linear infinite;
+}
+
+.progress-nodes {
+  position: absolute;
+  inset: 0.18rem 0.35rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.progress-nodes i {
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.progress-nodes i.active {
+  background: #101300;
+  box-shadow: 0 0 0 1px rgba(182, 255, 59, 0.5), 0 0 10px rgba(182, 255, 59, 0.42);
 }
 
 .question-panel {
@@ -1113,6 +1359,13 @@ blockquote {
   font-weight: 900;
 }
 
+.poster-verdict {
+  margin: 0.45rem 0 0;
+  color: var(--abti-text);
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
 .poster-copy h2 {
   margin: 0.35rem 0 0;
   color: var(--abti-lime);
@@ -1126,6 +1379,54 @@ blockquote {
 
 .poster-copy p {
   color: var(--abti-text);
+}
+
+.poster-radar-card {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  z-index: 3;
+  width: 8.4rem;
+  height: 8.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(8, 9, 13, 0.64);
+  backdrop-filter: blur(10px);
+  padding: 0.45rem;
+}
+
+.poster-radar {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.poster-radar-grid {
+  fill: transparent;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 0.7;
+}
+
+.poster-radar-axis {
+  stroke: rgba(255, 255, 255, 0.11);
+  stroke-width: 0.7;
+}
+
+.poster-radar-fill {
+  fill: rgba(138, 99, 246, 0.44);
+}
+
+.poster-radar-line {
+  fill: transparent;
+  stroke: var(--abti-lime);
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.poster-radar text {
+  fill: #d8c9ff;
+  font-size: 0.46rem;
+  font-weight: 900;
 }
 
 .poster-character {
@@ -1152,6 +1453,14 @@ blockquote {
 .poster-footer strong {
   color: var(--abti-muted);
   font-size: 1.1rem;
+}
+
+.poster-footer span {
+  display: block;
+  color: var(--abti-lime);
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-top: 0.2rem;
 }
 
 .poster-footer img {
@@ -1194,6 +1503,25 @@ blockquote {
   width: 7rem;
   height: 7rem;
   object-fit: contain;
+}
+
+.major-avatar-link {
+  display: grid;
+  place-items: center;
+}
+
+.major-row h2 a:hover,
+.inline-link:hover {
+  color: var(--abti-lime);
+}
+
+.inline-link {
+  display: inline-flex;
+  width: max-content;
+  color: var(--abti-lime);
+  font-size: 0.9rem;
+  font-weight: 900;
+  margin-top: 0.8rem;
 }
 
 .major-row h2,
@@ -1244,6 +1572,15 @@ blockquote {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes progress-shimmer {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
   }
 }
 
@@ -1434,10 +1771,6 @@ blockquote {
     position: static;
     justify-content: flex-end;
     margin-bottom: 0.75rem;
-  }
-
-  .personality-carousel {
-    grid-auto-columns: minmax(14rem, 78vw);
   }
 
   .hero-character-stage {

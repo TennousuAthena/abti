@@ -34,7 +34,7 @@ describe('calculateAbtiResult', () => {
       personalities: [
         {
           id: 'logic',
-          code: 'ABTI-X1',
+          code: 'ABTI-Logic',
           displayName: '逻辑人',
           sourceFile: '江平.svg',
           typeName: '理性型',
@@ -52,7 +52,7 @@ describe('calculateAbtiResult', () => {
         },
         {
           id: 'care',
-          code: 'ABTI-X2',
+          code: 'ABTI-Care',
           displayName: '共情人',
           sourceFile: '奶蛙.svg',
           typeName: '共情型',

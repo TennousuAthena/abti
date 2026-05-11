@@ -3,6 +3,8 @@ import { ArrowLeft, BookOpen, Brain, GraduationCap, HeartHandshake, ShieldCheck,
 import { For } from 'solid-js';
 import type { Category, Dimension, Personality } from '../../types/abti';
 import { getCharacterAsset } from '../../utils/assets';
+import { AudioReactiveCharacter } from '../sound/AudioReactiveCharacter';
+import { PersonalityThemeAudio } from '../sound/PersonalityThemeAudio';
 
 export function PersonalityDetailView(props: {
   personality: Personality;
@@ -22,6 +24,7 @@ export function PersonalityDetailView(props: {
 
   return (
     <article class="personality-detail-page" style={{ '--detail-accent': props.category?.themeColor ?? '#b6ff3b' }}>
+      <PersonalityThemeAudio personality={personality()} />
       <A href="/personalities" class="detail-back">
         <ArrowLeft size={18} />
         返回图鉴
@@ -29,7 +32,7 @@ export function PersonalityDetailView(props: {
 
       <section class="detail-hero">
         <div class="detail-portrait">
-          <img src={getCharacterAsset(personality())} alt={personality().displayName} />
+          <AudioReactiveCharacter src={getCharacterAsset(personality())} alt={personality().displayName} />
         </div>
         <div class="detail-copy">
           <span class="eyebrow">{personality().code}</span>

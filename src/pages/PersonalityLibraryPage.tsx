@@ -1,8 +1,7 @@
-import { useSearchParams } from '@solidjs/router';
+import { useNavigate, useSearchParams } from '@solidjs/router';
 import { For, Show, createEffect, createMemo, createSignal } from 'solid-js';
 import { ErrorState, LoadingState } from '../components/ui/LoadingState';
 import { useAbtiConfig } from '../features/abti-config/ConfigProvider';
-import { PersonalityDetailView } from '../features/library/PersonalityDetailView';
 import { PersonalityCard } from '../features/library/PersonalityCard';
 import { animateList, attachHoverMotion, revealOnEnter, runGsapWhen } from '../utils/motion';
 
@@ -10,6 +9,7 @@ export function PersonalityLibraryPage() {
   let root!: HTMLDivElement;
   const { config, loading, error, refetch } = useAbtiConfig();
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [query, setQuery] = createSignal('');
   const [categoryId, setCategoryId] = createSignal('all');
   const categoryById = createMemo(() => new Map(config()?.categories.map((category) => [category.id, category])));
@@ -34,9 +34,12 @@ export function PersonalityLibraryPage() {
     );
   });
 
-  const focusedPersonality = createMemo(() =>
-    config()?.personalities.find((personality) => personality.id === searchParams.focus),
-  );
+  createEffect(() => {
+    const focus = searchParams.focus;
+    if (typeof focus === 'string' && focus.trim()) {
+      navigate(`/p/${focus.trim()}`, { replace: true });
+    }
+  });
 
   runGsapWhen(
     () => root,
@@ -70,16 +73,7 @@ export function PersonalityLibraryPage() {
         <Show when={config()}>
           {(abti) => (
             <div ref={root} class="page-stack motion-root">
-              <Show
-                when={!focusedPersonality()}
-                fallback={
-                  <PersonalityDetailView
-                    personality={focusedPersonality()!}
-                    category={categoryById().get(focusedPersonality()!.categoryId)}
-                    dimensions={abti().dimensions}
-                  />
-                }
-              >
+              <Show when={!searchParams.focus}>
                 <section class="library-toolbar">
                   <div>
                     <span class="eyebrow">Library</span>

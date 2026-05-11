@@ -1,5 +1,7 @@
 import { A, useLocation } from '@solidjs/router';
-import { BookOpenText, Compass, Home, ScrollText } from 'lucide-solid';
+import { BookOpenText, Compass, Home, ScrollText, Volume2, VolumeX } from 'lucide-solid';
+import { SoundPrompt } from '../../features/sound/SoundPrompt';
+import { useSound } from '../../features/sound/SoundProvider';
 
 const navItems = [
   { href: '/', label: '首页', icon: Home },
@@ -9,6 +11,7 @@ const navItems = [
 
 export function AppHeader() {
   const location = useLocation();
+  const sound = useSound();
   const isActive = (href: string) => (href === '/' ? location.pathname === '/' : location.pathname.startsWith(href));
 
   return (
@@ -28,10 +31,23 @@ export function AppHeader() {
           );
         })}
       </nav>
-      <A href="/result/latest" class="report-pill">
-        <ScrollText size={17} />
-        我的报告
-      </A>
+      <div class="header-actions">
+        <button
+          class="sound-toggle"
+          type="button"
+          aria-label={sound.soundEnabled() ? '关闭音效' : '开启音效'}
+          aria-pressed={sound.soundEnabled()}
+          title="音效音乐开关"
+          onClick={sound.toggleSound}
+        >
+          {sound.soundEnabled() ? <Volume2 size={17} /> : <VolumeX size={17} />}
+        </button>
+        <SoundPrompt />
+        <A href="/result/latest" class="report-pill">
+          <ScrollText size={17} />
+          我的报告
+        </A>
+      </div>
     </header>
   );
 }

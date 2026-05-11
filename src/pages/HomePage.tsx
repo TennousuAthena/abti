@@ -6,11 +6,22 @@ import { useAbtiConfig } from '../features/abti-config/ConfigProvider';
 import { HeroCharacterStage } from '../features/home/HeroCharacterStage';
 import { PersonalityCarousel } from '../features/library/PersonalityCarousel';
 import { attachHoverMotion, revealOnEnter, runGsapWhen } from '../utils/motion';
+import type { Personality } from '../types/abti';
+
+function shufflePersonalities(personalities: Personality[]) {
+  const next = [...personalities];
+  for (let index = next.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [next[index], next[swapIndex]] = [next[swapIndex], next[index]];
+  }
+  return next;
+}
 
 export function HomePage() {
   let root!: HTMLDivElement;
   const { config, loading, error, refetch } = useAbtiConfig();
   const categoryById = createMemo(() => new Map(config()?.categories.map((category) => [category.id, category])));
+  const heroPersonalities = createMemo(() => (config() ? shufflePersonalities(config()!.personalities) : []));
 
   runGsapWhen(
     () => root,
@@ -62,7 +73,7 @@ export function HomePage() {
 
       const cleanups: Array<() => void> = [
         revealOnEnter(gsap, element, '.section-block .personality-card', { y: 18, stagger: 0.055 }),
-        attachHoverMotion(gsap, element, '.hero-actions .btn, .personality-card, .carousel-controls button'),
+        attachHoverMotion(gsap, element, '.personality-card, .carousel-controls button'),
       ];
 
       if (heroSection && heroArt) {
@@ -123,7 +134,7 @@ export function HomePage() {
                   </div>
                 </div>
                 <div class="hero-art">
-                  <HeroCharacterStage personalities={abti().personalities} />
+                  <HeroCharacterStage personalities={heroPersonalities()} />
                 </div>
               </section>
 
